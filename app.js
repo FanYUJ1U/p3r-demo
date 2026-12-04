@@ -119,10 +119,10 @@
   function tickParallax() {
     curX += (targetX - curX) * 0.08;
     curY += (targetY - curY) * 0.08;
-    root.style.setProperty('--ry', (curX * 4.8).toFixed(3) + 'deg');
-    root.style.setProperty('--rx', (-curY * 3.8).toFixed(3) + 'deg');
-    root.style.setProperty('--px', (curX * 26).toFixed(2) + 'px');
-    root.style.setProperty('--py', (curY * 18).toFixed(2) + 'px');
+    root.style.setProperty('--ry', (curX * 2.4).toFixed(3) + 'deg');
+    root.style.setProperty('--rx', (-curY * 1.8).toFixed(3) + 'deg');
+    root.style.setProperty('--px', (curX * 28).toFixed(2) + 'px');
+    root.style.setProperty('--py', (curY * 20).toFixed(2) + 'px');
     stageFX.setPointer(curX, curY);
     requestAnimationFrame(tickParallax);
   }

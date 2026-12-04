@@ -446,6 +446,7 @@ html, body {
   inset: -4%;
   width: 108%;
   height: 108%;
+  z-index: 2;
   transform-style: preserve-3d;
   transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
   will-change: transform;
@@ -455,9 +456,14 @@ html, body {
 .layer-back-pop {
   position: absolute;
   inset: 0;
-  background: var(--stark-white);
+  background: transparent;
   transform: translateZ(-160px) scale(1.14);
   overflow: hidden;
+  transition: opacity 0.45s ease;
+}
+
+#view-home.lune-mode .layer-back-pop {
+  opacity: 0;
 }
 
 .mega-letters {
@@ -509,13 +515,12 @@ html, body {
   transform: skewX(-18deg);
 }
 
-/* Lune Midnight Water Backdrop (circular wipe reveal!) */
+/* Lune Midnight Water Backdrop (locked edge-to-edge, circular wipe reveal!) */
 .layer-back-lune {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 1;
   background: radial-gradient(circle at 46% 38%, #006CFF 0%, #072268 48%, #040B24 100%);
-  transform: translateZ(-140px) scale(1.14);
   clip-path: circle(0% at 8% 7%);
   transition: clip-path 0.85s cubic-bezier(0.77, 0, 0.175, 1);
   pointer-events: none;
@@ -722,8 +727,8 @@ html, body {
   pointer-events: none;
   transform:
     translate3d(calc(var(--px) * 1.15), calc(var(--py) * 1.15), 55px)
-    rotateY(calc(-12deg + var(--ry) * 1.7))
-    rotateX(calc(4deg + var(--rx) * 1.7));
+    rotateY(calc(-12deg + var(--ry) * 2.4))
+    rotateX(calc(4deg + var(--rx) * 2.4));
 }
 
 .persp-plane {

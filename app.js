@@ -128,21 +128,24 @@
   }
   requestAnimationFrame(tickParallax);
 
-  // Click anywhere on Home stage to trigger concentric splash ripple!
+  // 3. 3-Act Opening Animation Sequence
   const viewHome = document.getElementById('view-home');
   viewHome.addEventListener('click', (e) => {
     if (e.target.closest('button, a, .cassette-widget')) return;
     stageFX.spawnRipple(e.clientX, e.clientY, true);
   });
 
-  // 3. Entrance Choreography + Welcome Bloom
-  requestAnimationFrame(() => {
-    setTimeout(() => {
-      viewHome.classList.remove('is-entering');
-      viewHome.classList.add('is-ready');
-      stageFX.spawnRipple(window.innerWidth * 0.38, window.innerHeight * 0.5, false);
-    }, 60);
+  const introSeq = window.createIntroSequence({
+    overlayEl: document.getElementById('intro-overlay'),
+    homeEl: viewHome,
+    stageFX
   });
+  introSeq.play();
+
+  const replayBtn = document.getElementById('replay-intro-btn');
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => introSeq.play());
+  }
 
   // 4. Dual Mode Toggle (POP <-> LUNE)
   const modeBtn = document.getElementById('mode-toggle-btn');

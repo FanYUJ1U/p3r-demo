@@ -22,6 +22,58 @@
     <!-- Custom Kinetic Cursor -->
     <div id="kinetic-cursor" class="kinetic-cursor" aria-hidden="true"></div>
 
+    <!-- 3-Act Kinetic Opening Sequence Curtain -->
+    <div id="intro-overlay" class="intro-overlay is-hidden" aria-hidden="true">
+      <!-- Diagonal Portal Halves (Split apart in Act III) -->
+      <div class="intro-half intro-half-top">
+        <div class="intro-top-grid"></div>
+      </div>
+      <div class="intro-half intro-half-bottom">
+        <div class="intro-bottom-stripe"></div>
+      </div>
+
+      <!-- Act I: Lunar Phase Dial & Cyan Horizon Beam -->
+      <div class="intro-act-1">
+        <div class="intro-horizon-beam"></div>
+        <div class="intro-dial-wrap">
+          <svg class="intro-dial-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="90" cy="90" r="82" stroke="#38E4FF" stroke-width="2" stroke-dasharray="10 8" />
+            <circle cx="90" cy="90" r="64" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5" />
+            <circle cx="90" cy="90" r="34" fill="#D8FF00" />
+            <line x1="90" y1="90" x2="90" y2="20" stroke="#05080F" stroke-width="4" />
+            <circle cx="90" cy="90" r="5" fill="#05080F" />
+          </svg>
+          <div class="intro-phase-row">
+            <div class="intro-moon-dots">
+              <span class="intro-moon-dot"></span>
+              <span class="intro-moon-dot"></span>
+              <span class="intro-moon-dot"></span>
+              <span class="intro-moon-dot"></span>
+              <span class="intro-moon-dot"></span>
+            </div>
+            <span id="intro-phase-code" class="intro-phase-code">01 // NEW</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Act II: Diagonal Slash Ribbons & Kinetic Title Impact -->
+      <div class="intro-act-2">
+        <div class="intro-slash-ribbon ribbon-cobalt"></div>
+        <div class="intro-slash-ribbon ribbon-yellow"></div>
+        <div class="intro-slash-ribbon ribbon-white"></div>
+
+        <div class="intro-title-stage">
+          <div class="intro-kicker">SUR LE LAC · LUNE VIVANTE</div>
+          <div class="intro-hero-zh-wrap">
+            <span class="intro-hero-zh-ghost" aria-hidden="true">月行水上。</span>
+            <span class="intro-hero-zh">月行水上。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-skip-tip">CLICK OR ESC TO SKIP</div>
+    </div>
+
     <!-- Diagonal Full-Screen Wipe Curtain -->
     <div id="wipe-curtain" class="wipe-curtain" aria-hidden="true">
       <div class="wipe-panel-1"></div>
@@ -87,13 +139,16 @@
         </div>
       </div>
 
-      <!-- Minimal Top-Left Mode Toggle -->
+      <!-- Minimal Top-Left Mode Toggle & Intro Replay -->
       <div class="home-top-left">
         <button id="mode-toggle-btn" class="mode-toggle-btn" type="button">
           <span class="btn-inner">
             <span class="mode-dot"></span>
             <span id="mode-label">POP // 极简波普</span>
           </span>
+        </button>
+        <button id="replay-intro-btn" class="replay-intro-btn" type="button" title="重播开场动画">
+          <span>↻ INTRO</span>
         </button>
       </div>
 
@@ -318,6 +373,7 @@
   <script src="site-config.js"></script>
   <script src="canvas-fx.js"></script>
   <script src="audio-md.js"></script>
+  <script src="intro.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

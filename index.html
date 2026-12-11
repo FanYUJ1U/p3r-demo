@@ -15,18 +15,21 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Refined Compact P3R x Arknights Kinetic Cursor -->
-    <div id="cursor-ring" class="cursor-ring" aria-hidden="true">
-      <span class="cursor-ring-shape"></span>
-    </div>
+    <!-- Sleek Compact P3R x Arknights Vector Pointer (No ring / No box) -->
     <div id="cursor-core" class="cursor-core" aria-hidden="true">
-      <svg class="cursor-arrow-svg" viewBox="0 0 24 24" fill="none" width="22" height="22">
-        <path class="cursor-arrow-body" d="M2 2 L19 9.5 L11.8 11.8 L9.5 19 Z" fill="#FFFFFF" stroke="#05080F" stroke-width="1.6" stroke-linejoin="miter" />
-        <polygon class="cursor-arrow-facet" points="5.4,5.4 13.8,9.2 10.1,10.3" fill="#38E4FF" />
+      <svg class="cursor-arrow-svg" viewBox="0 0 28 28" fill="none" width="24" height="24">
+        <path class="cursor-arrow-body" d="M2 2 L19.5 9.8 L12.2 12.2 L9.8 19.5 Z" fill="#FFFFFF" stroke="#05080F" stroke-width="1.6" stroke-linejoin="miter" />
+        <polygon class="cursor-arrow-facet" points="5.4,5.4 14.2,9.3 10.4,10.5" fill="#38E4FF" />
+        <!-- Clickable kinetic micro-chevron wing (appears only on hover) -->
+        <g class="cursor-click-wing">
+          <path d="M16.5 15.5 L21.5 18 L18.5 22.5" stroke="#05080F" stroke-width="2.6" stroke-linecap="square" />
+          <path d="M16.5 15.5 L21.5 18 L18.5 22.5" stroke="#D8FF00" stroke-width="1.4" stroke-linecap="square" />
+          <polygon points="22.5,11 25,13.5 22.5,16 20,13.5" fill="#38E4FF" stroke="#05080F" stroke-width="1" />
+        </g>
       </svg>
     </div>
 
@@ -88,11 +91,17 @@
       <div id="intro-skip-tip" class="intro-skip-tip">点击或按 ESC 跳过</div>
     </div>
 
-    <!-- Overscanned Airtight Diagonal Full-Screen Wipe Curtain -->
+    <!-- Immersive Luminous P3R Azure-Prism View Transition -->
     <div id="wipe-curtain" class="wipe-curtain" aria-hidden="true">
-      <div class="wipe-panel-1"></div>
-      <div class="wipe-panel-2"></div>
-      <div class="wipe-panel-3"></div>
+      <div class="wipe-base-wave"></div>
+      <div class="wipe-beam wipe-beam-1"></div>
+      <div class="wipe-beam wipe-beam-2"></div>
+      <div class="wipe-beam wipe-beam-accent"></div>
+    </div>
+    <div id="wipe-hud" class="wipe-hud" aria-hidden="true">
+      <span class="wipe-hud-kicker">PHASE // TRANSITION</span>
+      <div class="wipe-hud-line"></div>
+      <span id="wipe-hud-label" class="wipe-hud-label">SKILLS // MATRIX</span>
     </div>
 
     <!-- Foreground Canvas (Water Caustics + Click Ripples + Drifting Shards + Butterflies) -->
@@ -203,7 +212,7 @@
       <!-- Right-Side 3D Perspective Tilted Navigation (Image 2 Style: Bold EN + Small ZH) -->
       <nav class="home-persp-nav" aria-label="主导航">
         <div class="home-persp-list">
-          <button class="hnav-item active" type="button" data-goto="view-depth">
+          <button class="hnav-item" type="button" data-goto="view-depth">
             <span class="hnav-top">
               <span class="hnav-idx">01</span>
               <span id="nav-works-en" class="hnav-word">WORKS</span>
@@ -439,10 +448,10 @@
     <div id="toast-bar" class="toast-bar"></div>
   </div>
 
-  <script src="site-config.js"></script>
-  <script src="canvas-fx.js"></script>
-  <script src="audio-md.js"></script>
-  <script src="intro.js"></script>
-  <script src="app.js"></script>
+  <script src="site-config.js?v=5"></script>
+  <script src="canvas-fx.js?v=5"></script>
+  <script src="audio-md.js?v=5"></script>
+  <script src="intro.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

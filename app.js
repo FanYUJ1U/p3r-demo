@@ -274,54 +274,37 @@
     renderProfileView(dict);
   }
 
-  // 2. Canvas FX, Compact P3R x Arknights Cursor & Mouse Parallax
+  // 2. Canvas FX, Pure Vector Pointer & Mouse Parallax
   const stageFX = window.createStageFX(document.getElementById('stage-canvas'));
-  const cursorRing = document.getElementById('cursor-ring');
   const cursorCore = document.getElementById('cursor-core');
   let targetX = 0, targetY = 0;
   let curX = 0, curY = 0;
-  let mx = window.innerWidth * 0.5, my = window.innerHeight * 0.5;
-  let rx = mx, ry = my;
-  let hasMovedPointer = false;
 
   window.addEventListener('mousemove', (e) => {
     targetX = (e.clientX / window.innerWidth - 0.5) * 2;
     targetY = (e.clientY / window.innerHeight - 0.5) * 2;
-    mx = e.clientX;
-    my = e.clientY;
-    if (!hasMovedPointer) {
-      rx = mx;
-      ry = my;
-      hasMovedPointer = true;
-    }
     if (cursorCore) {
-      cursorCore.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      cursorCore.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
       cursorCore.classList.add('visible');
-    }
-    if (cursorRing) {
-      cursorRing.classList.add('visible');
     }
   });
 
   document.addEventListener('mouseleave', () => {
-    if (cursorRing) cursorRing.classList.remove('visible');
     if (cursorCore) cursorCore.classList.remove('visible');
   });
 
   window.addEventListener('mousedown', () => {
-    if (cursorRing) cursorRing.classList.add('pressed');
     if (cursorCore) cursorCore.classList.add('pressed');
   });
 
   window.addEventListener('mouseup', () => {
-    if (cursorRing) cursorRing.classList.remove('pressed');
     if (cursorCore) cursorCore.classList.remove('pressed');
   });
 
   document.addEventListener('mouseover', (e) => {
+    if (!cursorCore) return;
     const hit = e.target.closest('button, a, .tarot-card-slot, .z-card, .cassette-widget, .pfloat-card');
-    if (cursorRing) cursorRing.classList.toggle('hovering', !!hit);
-    if (cursorCore) cursorCore.classList.toggle('hovering', !!hit);
+    cursorCore.classList.toggle('hovering', !!hit);
   });
 
   function tickParallax() {
@@ -332,14 +315,6 @@
     root.style.setProperty('--px', (curX * 28).toFixed(2) + 'px');
     root.style.setProperty('--py', (curY * 20).toFixed(2) + 'px');
     stageFX.setPointer(curX, curY);
-
-    if (hasMovedPointer) {
-      rx += (mx - rx) * 0.2;
-      ry += (my - ry) * 0.2;
-      if (cursorRing) {
-        cursorRing.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
-      }
-    }
     requestAnimationFrame(tickParallax);
   }
   requestAnimationFrame(tickParallax);
@@ -401,8 +376,16 @@
     applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
   });
 
-  // 7. Airtight Diagonal Wipe View Transitions (Zero right-edge leak)
+  // 7. Immersive Luminous Azure-Prism View Transitions
   const wipeCurtain = document.getElementById('wipe-curtain');
+  const wipeHud = document.getElementById('wipe-hud');
+  const wipeHudLabel = document.getElementById('wipe-hud-label');
+  const VIEW_HUD_TITLES = {
+    'view-home': 'HOME // STAGE',
+    'view-tarot': 'SKILLS // MATRIX',
+    'view-depth': 'WORKS // ARCHIVE',
+    'view-profile': 'PROFILE // DOSSIER'
+  };
   let transitioning = false;
 
   function switchView(targetId) {
@@ -412,21 +395,28 @@
     if (!next || current === next) return;
 
     transitioning = true;
+    if (wipeHudLabel) {
+      wipeHudLabel.textContent = VIEW_HUD_TITLES[targetId] || 'PHASE // NEXT';
+    }
     wipeCurtain.classList.remove('exit');
     wipeCurtain.classList.add('active');
 
-    // Wait past 380ms cover animation so viewport is 100% sealed before swapping DOM views
+    setTimeout(() => {
+      if (wipeHud) wipeHud.classList.add('active');
+    }, 180);
+
+    // Swap DOM views only after the luminous prism wave fully seals the viewport
     setTimeout(() => {
       current.classList.remove('active');
       next.classList.add('active');
       stageFX.setCausticsVisible(targetId === 'view-home');
-    }, 400);
+    }, 410);
 
-    // Hold briefly at 100% cover, then reveal next view cleanly
     setTimeout(() => {
+      if (wipeHud) wipeHud.classList.remove('active');
       wipeCurtain.classList.remove('active');
       wipeCurtain.classList.add('exit');
-    }, 470);
+    }, 540);
 
     setTimeout(() => {
       wipeCurtain.style.transition = 'none';
@@ -434,7 +424,7 @@
       void wipeCurtain.offsetWidth;
       wipeCurtain.style.transition = '';
       transitioning = false;
-    }, 920);
+    }, 1030);
   }
 
   document.querySelectorAll('[data-goto]').forEach((btn) => {

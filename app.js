@@ -9,6 +9,7 @@
   const root = document.documentElement;
   let currentLang = localStorage.getItem('site_lang') === 'en' ? 'en' : 'zh';
   let activeDepthIdx = 0;
+  let moonPhase = 0;
   let zCardEls = [];
 
   function t() {
@@ -235,8 +236,22 @@
     document.getElementById('persp-front-ghost').textContent = dict.heroLines.front;
     document.getElementById('persp-front-main').textContent = dict.heroLines.front;
 
-    document.getElementById('md-track-line').textContent = dict.mdSubtitle;
+    document.getElementById('md-track-line').textContent = mdPlayer.getState().customTrackTitle || dict.mdSubtitle;
     document.getElementById('md-status-tag').textContent = mdPlayer.isPlaying() ? dict.mdPlaying : dict.mdStandby;
+    const mdLoadBtn = document.getElementById('md-load-btn');
+    if (mdLoadBtn) {
+      mdLoadBtn.textContent = dict.mdLoadLabel;
+      mdLoadBtn.title = dict.mdLoadTip;
+    }
+
+    const ltPhaseEl = document.getElementById('lt-phase-label');
+    if (ltPhaseEl && dict.moonPhases) {
+      ltPhaseEl.textContent = dict.moonPhases[moonPhase] || dict.moonPhases[0];
+    }
+    const ltHintEl = document.getElementById('lt-hint');
+    if (ltHintEl && dict.telemetryHint) {
+      ltHintEl.textContent = dict.telemetryHint;
+    }
 
     // 3D perspective home nav
     document.getElementById('nav-works-en').textContent = dict.nav.worksWord;
@@ -280,12 +295,30 @@
   let targetX = 0, targetY = 0;
   let curX = 0, curY = 0;
 
+  let ptrPx = window.innerWidth * 0.5, ptrPy = window.innerHeight * 0.5;
+  let lastWakeX = -999, lastWakeY = -999;
+
   window.addEventListener('mousemove', (e) => {
     targetX = (e.clientX / window.innerWidth - 0.5) * 2;
     targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+    ptrPx = e.clientX;
+    ptrPy = e.clientY;
     if (cursorCore) {
       cursorCore.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
       cursorCore.classList.add('visible');
+    }
+
+    // Step-on-water elliptical wake ripples when gliding across the lower water mirror or azure pool
+    if (viewHome && viewHome.classList.contains('active')) {
+      const dx = e.clientX - lastWakeX;
+      const dy = e.clientY - lastWakeY;
+      const inWater = e.clientY > window.innerHeight * 0.60;
+      const inPool = e.clientX > window.innerWidth * 0.34 && e.clientX < window.innerWidth * 0.84 && e.clientY > window.innerHeight * 0.14;
+      if ((inWater || inPool) && (dx * dx + dy * dy) >= 42 * 42) {
+        lastWakeX = e.clientX;
+        lastWakeY = e.clientY;
+        stageFX.spawnWake(e.clientX, e.clientY);
+      }
     }
   });
 
@@ -303,7 +336,7 @@
 
   document.addEventListener('mouseover', (e) => {
     if (!cursorCore) return;
-    const hit = e.target.closest('button, a, .tarot-card-slot, .z-card, .cassette-widget, .pfloat-card');
+    const hit = e.target.closest('button, a, .tarot-card-slot, .z-card, .cassette-widget, .pfloat-card, .center-white-disc');
     cursorCore.classList.toggle('hovering', !!hit);
   });
 
@@ -314,16 +347,52 @@
     root.style.setProperty('--rx', (-curY * 1.8).toFixed(3) + 'deg');
     root.style.setProperty('--px', (curX * 28).toFixed(2) + 'px');
     root.style.setProperty('--py', (curY * 20).toFixed(2) + 'px');
-    stageFX.setPointer(curX, curY);
+    stageFX.setPointer(curX, curY, ptrPx, ptrPy);
+
+    const energy = mdPlayer ? mdPlayer.getEnergy() : 0;
+    stageFX.setAudioEnergy(energy);
+    root.style.setProperty('--audio-energy', energy.toFixed(3));
     requestAnimationFrame(tickParallax);
   }
   requestAnimationFrame(tickParallax);
 
-  // 3. Home Stage & 3-Act Intro Sequence
+  // 3. Home Stage, Interactive Moon Phase Dial & 3-Act Intro Sequence
   const viewHome = document.getElementById('view-home');
   viewHome.addEventListener('click', (e) => {
-    if (e.target.closest('button, a, .cassette-widget')) return;
+    if (e.target.closest('button, a, .cassette-widget, #moon-aperture')) return;
     stageFX.spawnRipple(e.clientX, e.clientY, true);
+    mdPlayer.playWaterChime(moonPhase);
+  });
+
+  const moonAperture = document.getElementById('moon-aperture');
+  function cycleMoonPhase(e) {
+    if (e) e.stopPropagation();
+    moonPhase = (moonPhase + 1) % 5;
+    if (moonAperture) {
+      moonAperture.dataset.phase = String(moonPhase);
+      const rect = moonAperture.getBoundingClientRect();
+      stageFX.spawnMoonPulse(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, moonPhase);
+    }
+    stageFX.setMoonPhase(moonPhase);
+    mdPlayer.playWaterChime(moonPhase);
+    const dict = t();
+    const ltPhaseEl = document.getElementById('lt-phase-label');
+    if (ltPhaseEl && dict.moonPhases) {
+      ltPhaseEl.textContent = dict.moonPhases[moonPhase] || dict.moonPhases[0];
+    }
+  }
+  if (moonAperture) {
+    moonAperture.addEventListener('click', cycleMoonPhase);
+    moonAperture.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        cycleMoonPhase(e);
+      }
+    });
+  }
+
+  document.querySelectorAll('.home-persp-nav .hnav-item').forEach((item, idx) => {
+    item.addEventListener('mouseenter', () => mdPlayer.playHoverNote(idx));
   });
 
   const introSeq = window.createIntroSequence({
@@ -355,21 +424,44 @@
     }
   });
 
-  // 5. Web Audio MD Player
-  const mdPlayer = window.createMDPlayer({ durationSeconds: cfg.mdPlayer.durationSeconds });
+  // 5. Web Audio + MP3 MD Player
+  const mdPlayer = window.createMDPlayer({
+    durationSeconds: cfg.mdPlayer.durationSeconds,
+    audioSrc: cfg.mdPlayer.audioSrc
+  });
   const cassetteEl = document.getElementById('cassette-widget');
   const mdTimerEl = document.getElementById('md-timer');
   const mdProgressEl = document.getElementById('md-progress-fill');
   const mdStatusEl = document.getElementById('md-status-tag');
+  const mdTrackLine = document.getElementById('md-track-line');
+  const mdLoadBtn = document.getElementById('md-load-btn');
+  const mdFileInput = document.getElementById('md-file-input');
 
   mdPlayer.subscribe((state) => {
     const dict = t();
     cassetteEl.classList.toggle('playing', state.playing);
+    viewHome.classList.toggle('music-playing', state.playing);
     mdStatusEl.textContent = state.playing ? dict.mdPlaying : dict.mdStandby;
     mdTimerEl.textContent = state.formatted;
     mdProgressEl.style.width = `${state.progress}%`;
+    if (mdTrackLine) {
+      mdTrackLine.textContent = state.customTrackTitle || dict.mdSubtitle;
+    }
   });
   cassetteEl.addEventListener('click', () => mdPlayer.toggle());
+  if (mdLoadBtn && mdFileInput) {
+    mdLoadBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mdFileInput.click();
+    });
+    mdFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) {
+        mdPlayer.loadLocalFile(file);
+        copyTextWithToast(`LOADED: ${file.name}`);
+      }
+    });
+  }
 
   // 6. Global Bilingual Toggle (Default: 中文, Switchable: EN)
   document.getElementById('lang-toggle-btn').addEventListener('click', () => {

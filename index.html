@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <div class="app-shell">
@@ -130,7 +130,10 @@
         </div>
 
         <div class="layer-sculpture">
-          <div class="center-white-disc"></div>
+          <div id="moon-aperture" class="center-white-disc" data-phase="0" role="button" tabindex="0" aria-label="切换月相 / Switch Moon Phase">
+            <div class="moon-aura-pulse"></div>
+            <div class="moon-phase-shadow"></div>
+          </div>
           <div class="moon-graphic-cut"></div>
 
           <svg class="orbital-type-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
@@ -200,9 +203,11 @@
               <span class="md-eq-bar"></span>
             </div>
             <span id="md-status-tag" class="md-status-tag">待机</span>
-            <span id="md-timer">REC 03:27</span>
+            <button id="md-load-btn" class="md-load-btn" type="button" title="导入本地 Color Your Night MP3">MP3</button>
+            <span id="md-timer">REC 03:45</span>
           </div>
-          <div id="md-track-line" class="md-track-line">Nocturne Sequence · Ch. 04</div>
+          <input id="md-file-input" type="file" accept="audio/*" hidden />
+          <div id="md-track-line" class="md-track-line">Color Your Night (Piano) · Chewie Melodies</div>
           <div class="md-progress-track">
             <div id="md-progress-fill" class="md-progress-fill"></div>
           </div>
@@ -245,6 +250,16 @@
           </button>
         </div>
       </nav>
+
+      <!-- Bottom-Right Lunar Tide & Acoustic Telemetry -->
+      <div id="lunar-telemetry" class="lunar-telemetry" aria-hidden="true">
+        <div class="lt-top">
+          <span class="lt-dot"></span>
+          <span id="lt-phase-label" class="lt-phase">满月 · 100%</span>
+          <span class="lt-bars"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div id="lt-hint" class="lt-hint">点击月轮切换月相 · 轻触水面生涟</div>
+      </div>
 
       <!-- Bottom-Left Pop Badge -->
       <button class="daily-fortune-badge" type="button" data-goto="view-tarot">
@@ -448,10 +463,10 @@
     <div id="toast-bar" class="toast-bar"></div>
   </div>
 
-  <script src="site-config.js?v=5"></script>
-  <script src="canvas-fx.js?v=5"></script>
-  <script src="audio-md.js?v=5"></script>
-  <script src="intro.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="site-config.js?v=6"></script>
+  <script src="canvas-fx.js?v=6"></script>
+  <script src="audio-md.js?v=6"></script>
+  <script src="intro.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

@@ -53,7 +53,7 @@ html, body {
 
 @media (hover: hover) and (pointer: fine) {
   body,
-  a, button, [role="button"], .tarot-card-slot, .z-card, .cassette-widget, .pfloat-card {
+  a, button, [role="button"], .tarot-card-slot, .z-card, .cassette-widget, .pfloat-card, .center-white-disc {
     cursor: none !important;
   }
 
@@ -607,6 +607,21 @@ html, body {
   overflow: hidden;
 }
 
+#view-home::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 28% 48%, rgba(255, 244, 214, 0.16) 0%, rgba(56, 228, 255, 0.05) 45%, transparent 66%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+  transition: opacity 0.8s ease;
+}
+
+#view-home.music-playing::after {
+  opacity: 1;
+}
+
 .home-3d-world {
   position: absolute;
   inset: -4%;
@@ -672,13 +687,7 @@ html, body {
 }
 
 .back-speed-blade {
-  position: absolute;
-  right: -8%;
-  top: 76%;
-  width: 26%;
-  height: 7vh;
-  background: var(--ink-black);
-  transform: skewX(-18deg);
+  display: none;
 }
 
 /* Lune Midnight Water Backdrop (locked edge-to-edge, circular wipe reveal!) */
@@ -765,11 +774,18 @@ html, body {
   line-height: 0.84;
   color: var(--stark-white);
   letter-spacing: -0.02em;
-  opacity: 0.92;
+  opacity: 0.14;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.08) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 18%, rgba(0, 0, 0, 0.08) 100%);
+  transition: opacity 0.5s ease;
+}
+
+#view-home.lune-mode .blue-disc-type {
+  opacity: 0.1;
 }
 
 /* ============================================================
-   CENTERPIECE: 3D KINETIC LUNAR SCULPTURE & ORBITAL TYPE RING
+   CENTERPIECE: INTERACTIVE MOON APERTURE & ORBITAL TYPE RING
 ============================================================ */
 .layer-sculpture {
   position: absolute;
@@ -777,7 +793,7 @@ html, body {
   top: 50%;
   width: 58vh;
   height: 58vh;
-  z-index: 7;
+  z-index: 8;
   transform-style: preserve-3d;
   transform:
     translate(-50%, -50%)
@@ -791,14 +807,71 @@ html, body {
   position: absolute;
   inset: 9%;
   border-radius: 50%;
-  background: var(--stark-white);
+  background: radial-gradient(circle at 36% 32%, #FFFFFF 0%, #F4FAFF 58%, #DDEFFF 100%);
   box-shadow: 0 0 0 6px var(--ink-black);
+  overflow: hidden;
+  pointer-events: auto;
   transform: translateZ(0px);
-  transition: box-shadow 0.6s ease;
+  transition: box-shadow 0.55s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.center-white-disc:hover {
+  transform: translateZ(14px) scale(1.022);
+  box-shadow: 0 0 42px rgba(56, 228, 255, 0.42), 0 0 0 6px var(--ink-black);
+}
+
+#view-home.music-playing .center-white-disc {
+  box-shadow: 0 0 calc(28px + var(--audio-energy, 0) * 46px) rgba(56, 228, 255, 0.48), 0 0 0 6px var(--ink-black);
 }
 
 #view-home.lune-mode .center-white-disc {
   box-shadow: 0 0 70px rgba(56, 228, 255, 0.55), 0 0 0 4px var(--cyan-ice);
+}
+
+#view-home.lune-mode.music-playing .center-white-disc {
+  box-shadow: 0 0 calc(58px + var(--audio-energy, 0) * 52px) rgba(255, 242, 204, 0.52), 0 0 0 4px var(--cyan-ice);
+}
+
+.moon-aura-pulse {
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 242, 204, 0.35) 0%, rgba(56, 228, 255, 0.16) 55%, transparent 74%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.25s ease;
+}
+
+#view-home.music-playing .moon-aura-pulse {
+  opacity: calc(0.28 + var(--audio-energy, 0) * 0.65);
+  transform: scale(calc(0.96 + var(--audio-energy, 0) * 0.12));
+}
+
+.moon-phase-shadow {
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 65% 50%, #05080F 48%, #071940 82%, #004AD4 100%);
+  transform: translateX(108%);
+  pointer-events: none;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease;
+}
+
+.center-white-disc[data-phase="0"] .moon-phase-shadow { transform: translateX(108%); }
+.center-white-disc[data-phase="1"] .moon-phase-shadow { transform: translateX(64%); }
+.center-white-disc[data-phase="2"] .moon-phase-shadow { transform: translateX(36%); }
+.center-white-disc[data-phase="3"] .moon-phase-shadow { transform: translateX(14%); }
+.center-white-disc[data-phase="4"] .moon-phase-shadow {
+  transform: translateX(0%) scale(0.86);
+  box-shadow: 0 0 28px rgba(216, 255, 0, 0.68), 0 0 56px rgba(56, 228, 255, 0.55);
+}
+
+.moon-graphic-cut,
+.orbital-type-svg,
+.eclipse-ring-a,
+.eclipse-ring-b,
+.eclipse-satellite {
+  pointer-events: none;
 }
 
 /* Inner graphic crescent cutout accent */
@@ -1206,6 +1279,24 @@ html[lang="en"] .persp-front-main {
   background: var(--crimson-pop);
 }
 
+.md-load-btn {
+  border: 1.5px solid var(--ink-black);
+  background: var(--stark-white);
+  color: var(--ink-black);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 1px 5px;
+  line-height: 1.3;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.md-load-btn:hover {
+  background: var(--ink-black);
+  color: var(--acid-yellow);
+}
+
 .md-eq {
   display: flex;
   align-items: flex-end;
@@ -1249,6 +1340,89 @@ html[lang="en"] .persp-front-main {
   height: 100%;
   background: var(--ink-black);
   transition: width 0.4s linear;
+}
+
+/* Bottom-Right Lunar Tide & Acoustic Telemetry */
+.lunar-telemetry {
+  position: fixed;
+  right: 32px;
+  bottom: 24px;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  pointer-events: none;
+  font-family: var(--font-mono);
+}
+
+.lt-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--deep-royal);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(6px);
+  padding: 4px 10px;
+  border: 1px solid rgba(5, 8, 15, 0.16);
+  transition: color 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+}
+
+#view-home.lune-mode .lt-top {
+  color: var(--cyan-ice);
+  background: rgba(5, 16, 48, 0.72);
+  border-color: rgba(56, 228, 255, 0.32);
+}
+
+.lt-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--p3-cobalt);
+}
+
+#view-home.music-playing .lt-dot {
+  background: var(--crimson-pop);
+  box-shadow: 0 0 8px var(--crimson-pop);
+}
+
+.lt-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.lt-bars i {
+  display: block;
+  width: 2px;
+  height: 3px;
+  background: var(--p3-cobalt);
+  font-style: normal;
+}
+
+#view-home.lune-mode .lt-bars i {
+  background: var(--cyan-ice);
+}
+
+#view-home.music-playing .lt-bars i:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite; }
+#view-home.music-playing .lt-bars i:nth-child(2) { animation: eqBounce 0.45s ease-in-out infinite 0.15s; }
+#view-home.music-playing .lt-bars i:nth-child(3) { animation: eqBounce 0.72s ease-in-out infinite 0.3s; }
+#view-home.music-playing .lt-bars i:nth-child(4) { animation: eqBounce 0.52s ease-in-out infinite 0.1s; }
+
+.lt-hint {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: rgba(5, 8, 15, 0.62);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+#view-home.lune-mode .lt-hint {
+  color: rgba(255, 255, 255, 0.72);
+  text-shadow: none;
 }
 
 /* Right-Side 3D Perspective Tilted Navigation (Image 2 Style) */
@@ -2346,6 +2520,12 @@ html[lang="en"] .persp-front-main {
     display: none;
   }
   .md-track-line {
+    display: none;
+  }
+  .md-load-btn {
+    display: none;
+  }
+  .lunar-telemetry {
     display: none;
   }
 

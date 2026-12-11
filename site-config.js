@@ -13,7 +13,9 @@ window.SITE_CONFIG = {
     }
   },
   mdPlayer: {
-    durationSeconds: 207
+    durationSeconds: 225,
+    // Optional: set "assets/color-your-night.mp3" if hosted locally, or click MP3 on the player
+    audioSrc: ""
   },
   contact: {
     email: "lifanyujiu@gmail.com",
@@ -35,9 +37,13 @@ window.SITE_CONFIG = {
         mid: "visual systems & aigc",
         front: "FORM IN MOTION."
       },
-      mdSubtitle: "Nocturne Sequence · Ch. 04",
+      mdSubtitle: "Color Your Night (Piano) · Chewie Melodies",
       mdStandby: "待机",
       mdPlaying: "播放中",
+      mdLoadLabel: "MP3",
+      mdLoadTip: "导入本地 Color Your Night MP3",
+      telemetryHint: "点击月轮切换月相 · 轻触水面生涟",
+      moonPhases: ["满月 · 100%", "亏凸月 · 78%", "弦月 · 50%", "蛾眉月 · 24%", "月食环 · 08%"],
       nav: {
         worksWord: "WORKS",
         worksSub: "01 / 作品 · 正在搭建中",
@@ -194,9 +200,13 @@ window.SITE_CONFIG = {
         mid: "visual systems & aigc",
         front: "FORM IN MOTION."
       },
-      mdSubtitle: "Nocturne Sequence · Ch. 04",
+      mdSubtitle: "Color Your Night (Piano) · Chewie Melodies",
       mdStandby: "STANDBY",
       mdPlaying: "PLAYING",
+      mdLoadLabel: "MP3",
+      mdLoadTip: "Load local MP3 track",
+      telemetryHint: "CLICK MOON FOR PHASE · GLIDE WATER TO RIPPLE",
+      moonPhases: ["FULL MOON · 100%", "GIBBOUS · 78%", "HALF MOON · 50%", "CRESCENT · 24%", "ECLIPSE · 08%"],
       nav: {
         worksWord: "WORKS",
         worksSub: "01 / UNDER CONSTRUCTION",

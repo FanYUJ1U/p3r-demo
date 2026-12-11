@@ -274,7 +274,7 @@
     renderProfileView(dict);
   }
 
-  // 2. Canvas FX, Dual-Layer Kinetic Cursor & Mouse Parallax
+  // 2. Canvas FX, Compact P3R x Arknights Cursor & Mouse Parallax
   const stageFX = window.createStageFX(document.getElementById('stage-canvas'));
   const cursorRing = document.getElementById('cursor-ring');
   const cursorCore = document.getElementById('cursor-core');
@@ -282,27 +282,40 @@
   let curX = 0, curY = 0;
   let mx = window.innerWidth * 0.5, my = window.innerHeight * 0.5;
   let rx = mx, ry = my;
+  let hasMovedPointer = false;
 
   window.addEventListener('mousemove', (e) => {
     targetX = (e.clientX / window.innerWidth - 0.5) * 2;
     targetY = (e.clientY / window.innerHeight - 0.5) * 2;
     mx = e.clientX;
     my = e.clientY;
+    if (!hasMovedPointer) {
+      rx = mx;
+      ry = my;
+      hasMovedPointer = true;
+    }
     if (cursorCore) {
       cursorCore.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-      cursorCore.style.opacity = '1';
+      cursorCore.classList.add('visible');
     }
     if (cursorRing) {
-      cursorRing.style.opacity = '1';
+      cursorRing.classList.add('visible');
     }
+  });
+
+  document.addEventListener('mouseleave', () => {
+    if (cursorRing) cursorRing.classList.remove('visible');
+    if (cursorCore) cursorCore.classList.remove('visible');
   });
 
   window.addEventListener('mousedown', () => {
     if (cursorRing) cursorRing.classList.add('pressed');
+    if (cursorCore) cursorCore.classList.add('pressed');
   });
 
   window.addEventListener('mouseup', () => {
     if (cursorRing) cursorRing.classList.remove('pressed');
+    if (cursorCore) cursorCore.classList.remove('pressed');
   });
 
   document.addEventListener('mouseover', (e) => {
@@ -320,10 +333,12 @@
     root.style.setProperty('--py', (curY * 20).toFixed(2) + 'px');
     stageFX.setPointer(curX, curY);
 
-    rx += (mx - rx) * 0.24;
-    ry += (my - ry) * 0.24;
-    if (cursorRing) {
-      cursorRing.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+    if (hasMovedPointer) {
+      rx += (mx - rx) * 0.2;
+      ry += (my - ry) * 0.2;
+      if (cursorRing) {
+        cursorRing.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+      }
     }
     requestAnimationFrame(tickParallax);
   }

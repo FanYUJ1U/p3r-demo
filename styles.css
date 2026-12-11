@@ -62,50 +62,45 @@ html, body {
     position: fixed;
     left: 0;
     top: 0;
-    width: 46px;
-    height: 46px;
-    margin-left: -23px;
-    margin-top: -23px;
-    border: 2.5px solid var(--stark-white);
-    border-radius: 50%;
-    box-shadow: 0 0 0 2px var(--ink-black), inset 0 0 0 1.5px var(--ink-black);
+    width: 24px;
+    height: 24px;
+    margin-left: -12px;
+    margin-top: -12px;
     pointer-events: none;
     z-index: 1200;
     will-change: transform;
-    transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                height 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                margin 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                border-radius 0.2s ease,
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
+
+  .cursor-ring-shape {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1.5px solid rgba(56, 228, 255, 0.92);
+    box-shadow: 0 0 0 1px rgba(5, 8, 15, 0.32);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                border-radius 0.22s ease,
                 border-color 0.2s ease,
-                background 0.2s ease;
+                background 0.2s ease,
+                box-shadow 0.2s ease;
   }
 
-  .cursor-tick {
-    position: absolute;
-    background: var(--cyan-ice);
-    box-shadow: 0 0 0 1px var(--ink-black);
-  }
-  .cursor-tick.t { left: 50%; top: -6px; width: 2.5px; height: 9px; margin-left: -1.25px; }
-  .cursor-tick.b { left: 50%; bottom: -6px; width: 2.5px; height: 9px; margin-left: -1.25px; }
-  .cursor-tick.l { top: 50%; left: -6px; width: 9px; height: 2.5px; margin-top: -1.25px; }
-  .cursor-tick.r { top: 50%; right: -6px; width: 9px; height: 2.5px; margin-top: -1.25px; }
-
-  .cursor-ring.hovering {
-    width: 62px;
-    height: 62px;
-    margin-left: -31px;
-    margin-top: -31px;
-    border-radius: 4px;
-    border-color: var(--acid-yellow);
-    background: rgba(230, 30, 50, 0.14);
+  .cursor-ring.hovering .cursor-ring-shape {
+    transform: scale(1.32) rotate(45deg);
+    border-radius: 3px;
+    border-color: var(--crimson-pop);
+    background: rgba(230, 30, 50, 0.08);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65);
   }
 
-  .cursor-ring.pressed {
-    width: 34px;
-    height: 34px;
-    margin-left: -17px;
-    margin-top: -17px;
-    border-color: var(--cyan-ice);
+  .cursor-ring.pressed .cursor-ring-shape {
+    transform: scale(0.75);
+  }
+
+  .cursor-ring.hovering.pressed .cursor-ring-shape {
+    transform: scale(1.05) rotate(45deg);
   }
 
   .cursor-core {
@@ -113,25 +108,48 @@ html, body {
     position: fixed;
     left: 0;
     top: 0;
-    width: 14px;
-    height: 14px;
-    margin-left: -7px;
-    margin-top: -7px;
-    background: var(--acid-yellow);
-    border: 2.5px solid var(--ink-black);
-    box-shadow: 0 0 0 1.5px var(--stark-white);
+    width: 22px;
+    height: 22px;
+    margin-left: -2px;
+    margin-top: -2px;
     pointer-events: none;
     z-index: 1201;
     will-change: transform;
-    transition: background 0.15s ease, width 0.15s ease, height 0.15s ease, margin 0.15s ease;
+    opacity: 0;
+    filter: drop-shadow(0 2px 4px rgba(5, 8, 15, 0.32));
+    transition: opacity 0.18s ease;
   }
 
-  .cursor-core.hovering {
-    width: 18px;
-    height: 18px;
-    margin-left: -9px;
-    margin-top: -9px;
-    background: var(--crimson-pop);
+  .cursor-arrow-svg {
+    display: block;
+    transform-origin: 2px 2px;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cursor-arrow-facet {
+    transition: fill 0.16s ease;
+  }
+
+  .cursor-core.hovering .cursor-arrow-svg {
+    transform: scale(1.1);
+  }
+
+  .cursor-core.hovering .cursor-arrow-facet {
+    fill: var(--crimson-pop);
+  }
+
+  .cursor-core.pressed .cursor-arrow-svg {
+    transform: scale(0.88);
+  }
+
+  body:not(.intro-active) .cursor-ring.visible,
+  body:not(.intro-active) .cursor-core.visible {
+    opacity: 1;
+  }
+
+  body.intro-active .cursor-ring,
+  body.intro-active .cursor-core {
+    opacity: 0 !important;
   }
 }
 

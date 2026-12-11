@@ -19,14 +19,16 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- High-Visibility Dual-Layer Kinetic Cursor -->
+    <!-- Refined Compact P3R x Arknights Kinetic Cursor -->
     <div id="cursor-ring" class="cursor-ring" aria-hidden="true">
-      <span class="cursor-tick t"></span>
-      <span class="cursor-tick r"></span>
-      <span class="cursor-tick b"></span>
-      <span class="cursor-tick l"></span>
+      <span class="cursor-ring-shape"></span>
     </div>
-    <div id="cursor-core" class="cursor-core" aria-hidden="true"></div>
+    <div id="cursor-core" class="cursor-core" aria-hidden="true">
+      <svg class="cursor-arrow-svg" viewBox="0 0 24 24" fill="none" width="22" height="22">
+        <path class="cursor-arrow-body" d="M2 2 L19 9.5 L11.8 11.8 L9.5 19 Z" fill="#FFFFFF" stroke="#05080F" stroke-width="1.6" stroke-linejoin="miter" />
+        <polygon class="cursor-arrow-facet" points="5.4,5.4 13.8,9.2 10.1,10.3" fill="#38E4FF" />
+      </svg>
+    </div>
 
     <!-- Global Top-Right Bilingual Switcher (Default: 中文, Toggle: EN) -->
     <button id="lang-toggle-btn" class="lang-toggle-btn" type="button" aria-label="Switch Language / 切换语言">

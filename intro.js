@@ -33,6 +33,7 @@ window.createIntroSequence = function createIntroSequence({ overlayEl, homeEl, s
   function finishCleanly() {
     clearTimers();
     running = false;
+    document.body.classList.remove('intro-active');
     overlayEl.classList.remove('active', 'phase-1', 'phase-2', 'phase-split');
     overlayEl.classList.add('is-hidden');
     homeEl.classList.remove('is-entering');
@@ -55,6 +56,7 @@ window.createIntroSequence = function createIntroSequence({ overlayEl, homeEl, s
     }
 
     running = true;
+    document.body.classList.add('intro-active');
 
     // Reset Home stage & Intro overlay cleanly
     homeEl.classList.remove('is-ready');

@@ -78,8 +78,12 @@
       const mItem = document.createElement('button');
       mItem.type = 'button';
       mItem.className = `pmenu-item${i === 0 ? ' active' : ''}`;
+      mItem.setAttribute('translate', 'no');
       mItem.dataset.cardLink = String(i);
-      mItem.innerHTML = `<span class="pmenu-the">THE</span><span class="pmenu-word">${card.menuWord}</span>`;
+      mItem.innerHTML = `
+        <div class="pmenu-top"><span class="pmenu-the">THE</span><span class="pmenu-word">${card.menuWord}</span></div>
+        <span class="pmenu-sub">${card.ribbonZh}</span>
+      `;
       const activate = () => {
         menuContainer.querySelectorAll('.pmenu-item').forEach((p) => p.classList.remove('active'));
         mItem.classList.add('active');
@@ -217,8 +221,8 @@
     document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-CN';
     document.title = dict.pageTitle;
 
-    document.getElementById('lang-opt-zh').classList.toggle('active', currentLang === 'zh');
-    document.getElementById('lang-opt-en').classList.toggle('active', currentLang === 'en');
+    document.querySelectorAll('.lang-opt-zh').forEach((el) => el.classList.toggle('active', currentLang === 'zh'));
+    document.querySelectorAll('.lang-opt-en').forEach((el) => el.classList.toggle('active', currentLang === 'en'));
 
     // Intro copy
     document.getElementById('intro-kicker').textContent = dict.introKicker;
@@ -463,20 +467,23 @@
     });
   }
 
-  // 6. Global Bilingual Toggle (Default: 中文, Switchable: EN)
-  document.getElementById('lang-toggle-btn').addEventListener('click', () => {
-    applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+  // 6. Bilingual Switcher (Home below CONTACT + Subpage top-left)
+  document.querySelectorAll('.js-lang-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+    });
   });
 
-  // 7. Immersive Luminous Azure-Prism View Transitions
+  // 7. Immersive Luminous Azure-Prism View Transitions (EN Primary + ZH Sub)
   const wipeCurtain = document.getElementById('wipe-curtain');
   const wipeHud = document.getElementById('wipe-hud');
   const wipeHudLabel = document.getElementById('wipe-hud-label');
+  const wipeHudSub = document.getElementById('wipe-hud-sub');
   const VIEW_HUD_TITLES = {
-    'view-home': 'HOME // STAGE',
-    'view-tarot': 'SKILLS // MATRIX',
-    'view-depth': 'WORKS // ARCHIVE',
-    'view-profile': 'PROFILE // DOSSIER'
+    'view-home': { en: 'HOME // STAGE', zh: '主页舞台' },
+    'view-tarot': { en: 'SKILLS // MATRIX', zh: '核心能力矩阵' },
+    'view-depth': { en: 'WORKS // ARCHIVE', zh: '商业作品展架 · 正在搭建中' },
+    'view-profile': { en: 'PROFILE // DOSSIER', zh: '个人档案与履历' }
   };
   let transitioning = false;
 
@@ -487,15 +494,15 @@
     if (!next || current === next) return;
 
     transitioning = true;
-    if (wipeHudLabel) {
-      wipeHudLabel.textContent = VIEW_HUD_TITLES[targetId] || 'PHASE // NEXT';
-    }
+    const hudMeta = VIEW_HUD_TITLES[targetId] || { en: 'PHASE // NEXT', zh: '切换视图' };
+    if (wipeHudLabel) wipeHudLabel.textContent = hudMeta.en;
+    if (wipeHudSub) wipeHudSub.textContent = hudMeta.zh;
     wipeCurtain.classList.remove('exit');
     wipeCurtain.classList.add('active');
 
     setTimeout(() => {
       if (wipeHud) wipeHud.classList.add('active');
-    }, 180);
+    }, 90);
 
     // Swap DOM views only after the luminous prism wave fully seals the viewport
     setTimeout(() => {

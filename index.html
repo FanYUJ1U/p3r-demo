@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
   <title>李昊哲 FANYUJIU // FORM IN MOTION — 视觉与 AI 设计档案</title>
   <link
     rel="icon"
@@ -15,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <div class="app-shell">
@@ -32,15 +33,6 @@
         </g>
       </svg>
     </div>
-
-    <!-- Global Top-Right Bilingual Switcher (Default: 中文, Toggle: EN) -->
-    <button id="lang-toggle-btn" class="lang-toggle-btn" type="button" aria-label="Switch Language / 切换语言">
-      <span class="lang-btn-inner">
-        <span id="lang-opt-zh" class="lang-opt active">中</span>
-        <span class="lang-sep">/</span>
-        <span id="lang-opt-en" class="lang-opt">EN</span>
-      </span>
-    </button>
 
     <!-- 3-Act Kinetic Opening Sequence Curtain -->
     <div id="intro-overlay" class="intro-overlay is-hidden" aria-hidden="true">
@@ -98,10 +90,11 @@
       <div class="wipe-beam wipe-beam-2"></div>
       <div class="wipe-beam wipe-beam-accent"></div>
     </div>
-    <div id="wipe-hud" class="wipe-hud" aria-hidden="true">
+    <div id="wipe-hud" class="wipe-hud notranslate" translate="no" aria-hidden="true">
       <span class="wipe-hud-kicker">PHASE // TRANSITION</span>
       <div class="wipe-hud-line"></div>
       <span id="wipe-hud-label" class="wipe-hud-label">SKILLS // MATRIX</span>
+      <span id="wipe-hud-sub" class="wipe-hud-sub">核心能力矩阵</span>
     </div>
 
     <!-- Foreground Canvas (Water Caustics + Click Ripples + Drifting Shards + Butterflies) -->
@@ -150,9 +143,9 @@
           <div class="eclipse-satellite"></div>
         </div>
 
-        <div class="layer-perspective-text">
-          <div id="persp-back" class="persp-plane persp-back">BEYOND THE GRID</div>
-          <div id="persp-mid" class="persp-plane persp-mid">visual systems &amp; aigc</div>
+        <div class="layer-perspective-text notranslate" translate="no">
+          <div id="persp-back" class="persp-back persp-plane">BEYOND THE GRID</div>
+          <div id="persp-mid" class="persp-mid persp-plane">visual systems &amp; aigc</div>
           <div class="persp-front-stack">
             <div id="persp-front-ghost" class="persp-front-ghost" aria-hidden="true">FORM IN MOTION.</div>
             <div id="persp-front-main" class="persp-front-main">FORM IN MOTION.</div>
@@ -174,7 +167,7 @@
       </div>
 
       <!-- Play MD Interactive Web Audio Synth Cassette -->
-      <div id="cassette-widget" class="cassette-widget" role="button" tabindex="0" title="点击播放 / 暂停午夜合成器音乐">
+      <div id="cassette-widget" class="cassette-widget notranslate" translate="no" role="button" tabindex="0" title="点击播放 / 暂停午夜合成器音乐">
         <svg width="64" height="40" viewBox="0 0 74 46" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="2" y="2" width="70" height="42" rx="3" fill="#0055E8" stroke="#05080F" stroke-width="2.5" />
           <rect x="8" y="7" width="58" height="16" fill="#FFFFFF" stroke="#05080F" stroke-width="1.5" />
@@ -215,7 +208,7 @@
       </div>
 
       <!-- Right-Side 3D Perspective Tilted Navigation (Image 2 Style: Bold EN + Small ZH) -->
-      <nav class="home-persp-nav" aria-label="主导航">
+      <nav class="home-persp-nav notranslate" translate="no" aria-label="主导航">
         <div class="home-persp-list">
           <button class="hnav-item" type="button" data-goto="view-depth">
             <span class="hnav-top">
@@ -248,6 +241,14 @@
             </span>
             <span id="nav-contact-zh" class="hnav-sub">04 / 复制邮箱联络</span>
           </button>
+
+          <button id="lang-toggle-btn" class="hnav-lang-btn js-lang-toggle notranslate" type="button" translate="no" aria-label="Switch Language / 切换语言">
+            <span class="lang-btn-inner">
+              <span class="lang-opt lang-opt-zh active">中</span>
+              <span class="lang-sep">/</span>
+              <span class="lang-opt lang-opt-en">EN</span>
+            </span>
+          </button>
         </div>
       </nav>
 
@@ -279,9 +280,18 @@
       <div class="tarot-watermark">SKILLS</div>
 
       <div class="subpage-nav-bar">
-        <button class="subpage-btn" type="button" data-goto="view-home">
-          <span id="tarot-back-btn">← BACK / 返回主界面</span>
-        </button>
+        <div class="subpage-left-actions">
+          <button class="subpage-btn" type="button" data-goto="view-home">
+            <span id="tarot-back-btn">← BACK / 返回主界面</span>
+          </button>
+          <button class="subpage-lang-btn js-lang-toggle notranslate" type="button" translate="no" aria-label="Switch Language / 切换语言">
+            <span class="lang-btn-inner">
+              <span class="lang-opt lang-opt-zh active">中</span>
+              <span class="lang-sep">/</span>
+              <span class="lang-opt lang-opt-en">EN</span>
+            </span>
+          </button>
+        </div>
         <div class="subpage-right-actions">
           <button class="subpage-btn" type="button" data-goto="view-profile">
             <span id="tarot-profile-btn">PROFILE / 个人档案 →</span>
@@ -295,9 +305,9 @@
       <div id="floating-cards-stage" class="floating-cards-stage"></div>
 
       <div class="tarot-right-stage">
-        <div id="perspective-menu-list" class="perspective-menu-list"></div>
+        <div id="perspective-menu-list" class="perspective-menu-list notranslate" translate="no"></div>
         <div class="tarot-title-lockup">
-          <div id="tarot-big-title" class="tarot-big-title">CORE<br />SKILLS</div>
+          <div id="tarot-big-title" class="tarot-big-title notranslate" translate="no">CORE<br />SKILLS</div>
           <div id="tarot-sub-bar" class="tarot-sub-bar">点击左侧精致塔罗卡牌可 3D 翻面查看能力详情</div>
         </div>
       </div>
@@ -311,9 +321,18 @@
       <div id="depth-numeral-bg" class="depth-numeral-bg">I</div>
 
       <div class="subpage-nav-bar">
-        <button class="subpage-btn" type="button" data-goto="view-home">
-          <span id="depth-back-btn">← BACK / 返回主界面</span>
-        </button>
+        <div class="subpage-left-actions">
+          <button class="subpage-btn" type="button" data-goto="view-home">
+            <span id="depth-back-btn">← BACK / 返回主界面</span>
+          </button>
+          <button class="subpage-lang-btn js-lang-toggle notranslate" type="button" translate="no" aria-label="Switch Language / 切换语言">
+            <span class="lang-btn-inner">
+              <span class="lang-opt lang-opt-zh active">中</span>
+              <span class="lang-sep">/</span>
+              <span class="lang-opt lang-opt-en">EN</span>
+            </span>
+          </button>
+        </div>
         <div class="subpage-right-actions">
           <button class="subpage-btn" type="button" data-goto="view-profile">
             <span id="depth-profile-btn">PROFILE / 个人档案 →</span>
@@ -381,9 +400,18 @@
       <div class="profile-bg-watermark">FANYUJIU</div>
 
       <div class="subpage-nav-bar">
-        <button class="subpage-btn" type="button" data-goto="view-home">
-          <span id="profile-back-btn">← BACK / 返回主界面</span>
-        </button>
+        <div class="subpage-left-actions">
+          <button class="subpage-btn" type="button" data-goto="view-home">
+            <span id="profile-back-btn">← BACK / 返回主界面</span>
+          </button>
+          <button class="subpage-lang-btn js-lang-toggle notranslate" type="button" translate="no" aria-label="Switch Language / 切换语言">
+            <span class="lang-btn-inner">
+              <span class="lang-opt lang-opt-zh active">中</span>
+              <span class="lang-sep">/</span>
+              <span class="lang-opt lang-opt-en">EN</span>
+            </span>
+          </button>
+        </div>
         <div class="subpage-right-actions">
           <button class="subpage-btn" type="button" data-goto="view-tarot">
             <span id="profile-skills-btn">SKILLS / 能力矩阵 →</span>
@@ -463,10 +491,10 @@
     <div id="toast-bar" class="toast-bar"></div>
   </div>
 
-  <script src="site-config.js?v=6"></script>
-  <script src="canvas-fx.js?v=6"></script>
-  <script src="audio-md.js?v=6"></script>
-  <script src="intro.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="site-config.js?v=7"></script>
+  <script src="canvas-fx.js?v=7"></script>
+  <script src="audio-md.js?v=7"></script>
+  <script src="intro.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

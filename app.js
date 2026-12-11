@@ -1,34 +1,17 @@
 /**
  * App Orchestration Module.
- * Wires SITE_CONFIG, StageFX Canvas, MD Audio Synth, 3D Parallax, and View Transitions.
+ * Wires bilingual SITE_CONFIG (default: zh, toggleable: en), StageFX Canvas,
+ * MD Audio Synth, 3-Act Opening Sequence, 3D Parallax, and View Transitions.
  */
 (() => {
   const cfg = window.SITE_CONFIG;
   const root = document.documentElement;
+  let currentLang = localStorage.getItem('site_lang') === 'en' ? 'en' : 'zh';
+  let activeDepthIdx = 0;
+  let zCardEls = [];
 
-  // 1. Hydrate Dynamic Content from SITE_CONFIG
-  function renderOrbitalText() {
-    const tp = document.getElementById('orbital-text-path');
-    if (tp) tp.textContent = cfg.brand.orbitalRingText;
-  }
-
-  function renderHomeCopy() {
-    document.getElementById('mega-top').textContent = cfg.brand.backdropWords.top;
-    document.getElementById('mega-bottom').textContent = cfg.brand.backdropWords.bottom;
-    document.getElementById('blue-disc-type').innerHTML = `${cfg.brand.backdropWords.blueTop}<br />${cfg.brand.backdropWords.blueBottom}`;
-    document.getElementById('persp-back').textContent = cfg.brand.heroLines.back;
-    document.getElementById('persp-mid').textContent = cfg.brand.heroLines.mid;
-    document.getElementById('persp-front-ghost').textContent = cfg.brand.heroLines.front;
-    document.getElementById('persp-front-main').textContent = cfg.brand.heroLines.front;
-    document.getElementById('md-track-line').textContent = cfg.mdPlayer.subtitle;
-
-    // About Drawer
-    document.getElementById('about-tag').textContent = cfg.about.tag;
-    document.getElementById('about-name').innerHTML = `${cfg.about.nameZh} <span style="font-family:var(--font-display);font-style:italic;color:var(--p3-cobalt);">${cfg.about.nameEn}</span>`;
-    document.getElementById('about-bio').textContent = cfg.about.bio;
-    document.getElementById('about-focus').textContent = cfg.about.focus;
-    document.getElementById('about-base').textContent = cfg.about.base;
-    document.getElementById('about-footer').textContent = cfg.about.footer;
+  function t() {
+    return cfg.i18n[currentLang];
   }
 
   function getCardSvg(type) {
@@ -41,13 +24,21 @@
     return svgs[type] || svgs.star;
   }
 
-  function renderTarotSection() {
+  function renderOrbitalAndBackdrop() {
+    const tp = document.getElementById('orbital-text-path');
+    if (tp) tp.textContent = cfg.brand.orbitalRingText;
+    document.getElementById('mega-top').textContent = cfg.brand.backdropWords.top;
+    document.getElementById('mega-bottom').textContent = cfg.brand.backdropWords.bottom;
+    document.getElementById('blue-disc-type').innerHTML = `${cfg.brand.backdropWords.blueTop}<br />${cfg.brand.backdropWords.blueBottom}`;
+  }
+
+  function renderTarotSection(dict) {
     const cardsContainer = document.getElementById('floating-cards-stage');
     const menuContainer = document.getElementById('perspective-menu-list');
     cardsContainer.innerHTML = '';
     menuContainer.innerHTML = '';
 
-    cfg.tarotCards.forEach((card, i) => {
+    dict.tarotCards.forEach((card, i) => {
       const slot = document.createElement('div');
       slot.className = `tarot-card-slot slot-${i}${i === 0 ? ' highlighted' : ''}`;
       slot.dataset.card = String(i);
@@ -64,7 +55,7 @@
               <h3 class="card-back-title">${card.backTitle}</h3>
               <p class="card-back-body">${card.backBody}</p>
             </div>
-            <span class="card-back-tip">↻ 再次点击翻回正面</span>
+            <span class="card-back-tip">${dict.subpage.flipBackHint}</span>
           </div>
         </div>
         <div class="card-ribbon-tag">
@@ -94,6 +85,175 @@
       });
       menuContainer.appendChild(mItem);
     });
+  }
+
+  function renderDepthQueue(dict) {
+    const queueStage = document.getElementById('depth-queue-stage');
+    queueStage.innerHTML = '';
+    zCardEls = dict.projects.map((proj, idx) => {
+      const el = document.createElement('div');
+      el.className = 'z-card';
+      el.innerHTML = `
+        <div class="z-card-label">${proj.zhTitle}</div>
+        <div class="z-card-num">${proj.roman}</div>
+        <div>
+          <div class="z-card-cat">${proj.cat}</div>
+          <div class="z-card-name">${proj.title}</div>
+        </div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.84);">${proj.sub}</div>
+      `;
+      el.addEventListener('click', () => selectProject(idx));
+      queueStage.appendChild(el);
+      return el;
+    });
+    selectProject(activeDepthIdx);
+  }
+
+  function selectProject(idx) {
+    const dict = t();
+    const projects = dict.projects;
+    activeDepthIdx = (idx + projects.length) % projects.length;
+    const p = projects[activeDepthIdx];
+
+    document.getElementById('depth-numeral-bg').textContent = p.roman;
+    document.getElementById('hero-roman').textContent = p.roman;
+    document.getElementById('hero-wip-pill').textContent = dict.subpage.wipCardBadge;
+    document.getElementById('hero-proj-title').textContent = p.title;
+    document.getElementById('hero-proj-sub').textContent = p.sub;
+    document.getElementById('hero-proj-desc').textContent = p.desc;
+    document.getElementById('hero-specs-label').textContent = dict.subpage.specsLabel;
+    document.getElementById('hero-back-title').textContent = p.sub;
+    document.getElementById('hero-back-stack').textContent = p.stack;
+    document.getElementById('hero-back-detail').textContent = p.detail;
+    document.getElementById('hero-status-value').textContent = dict.subpage.statusValue;
+    document.getElementById('depth-info-title').textContent = p.zhTitle;
+    document.getElementById('depth-info-pill').textContent = p.cat;
+    document.getElementById('depth-hero-card-wrap').classList.remove('flipped');
+
+    const isMobile = window.innerWidth <= 900;
+    zCardEls.forEach((el, i) => {
+      const offset = (i - activeDepthIdx + projects.length) % projects.length;
+      const tx = isMobile ? offset * 24 : 65 - offset * 78;
+      const ty = isMobile ? offset * 14 : 22 - offset * 34;
+      const tz = -offset * 150;
+      const scale = 1 - offset * 0.14;
+      const blur = offset * 1.1;
+      el.style.zIndex = String(projects.length - offset);
+      el.style.opacity = offset === 0 ? '1' : String(Math.max(0.42, 0.92 - offset * 0.16));
+      el.style.filter = blur > 0 ? `blur(${blur}px)` : 'none';
+      el.style.transform = `translate3d(${tx}px, ${ty}px, ${tz}px) rotateY(-8deg) scale(${scale})`;
+      el.style.borderColor = offset === 0 ? '#D8FF00' : '#38E4FF';
+    });
+  }
+
+  function renderProfileDrawer(dict) {
+    const a = dict.about;
+    document.getElementById('about-tag').textContent = a.tag;
+    document.getElementById('about-name').innerHTML = `${a.nameZh} <span style="font-family:var(--font-display);font-style:italic;color:var(--p3-cobalt);">${a.nameEn}</span>`;
+    document.getElementById('about-alias').textContent = a.alias;
+    document.getElementById('about-edu-label').textContent = a.eduLabel;
+    document.getElementById('about-edu-value').textContent = a.eduValue;
+    document.getElementById('about-avail-label').textContent = a.availLabel;
+    document.getElementById('about-avail-value').textContent = a.availValue;
+
+    document.getElementById('about-cap-title').textContent = a.capSectionTitle;
+    const capList = document.getElementById('about-cap-list');
+    capList.innerHTML = '';
+    dict.tarotCards.forEach((c) => {
+      const div = document.createElement('div');
+      div.className = 'profile-cap-item';
+      div.innerHTML = `
+        <div class="profile-cap-head">
+          <span>${c.backTitle}</span>
+          <span class="profile-cap-tools">${c.footer}</span>
+        </div>
+        <p class="profile-cap-desc">${c.backBody}</p>
+      `;
+      capList.appendChild(div);
+    });
+
+    document.getElementById('about-proj-title').textContent = a.projSectionTitle;
+    const projList = document.getElementById('about-proj-list');
+    projList.innerHTML = '';
+    dict.projects.forEach((p, idx) => {
+      const div = document.createElement('div');
+      div.className = 'profile-proj-item';
+      div.innerHTML = `<strong>0${idx + 1}.</strong> ${p.sub} — ${p.desc}`;
+      projList.appendChild(div);
+    });
+
+    document.getElementById('about-intent-title').textContent = a.intentSectionTitle;
+    document.getElementById('about-roles-label').textContent = a.intentRolesLabel;
+    document.getElementById('about-roles-val').textContent = a.intentRoles;
+    document.getElementById('about-city-label').textContent = a.intentCityLabel;
+    document.getElementById('about-city-val').textContent = a.intentCity;
+
+    document.getElementById('about-contact-title').textContent = a.contactSectionTitle;
+    document.getElementById('drawer-copy-email').textContent = a.copyEmailBtn;
+    document.getElementById('drawer-copy-phone').textContent = a.copyPhoneBtn;
+    document.getElementById('drawer-github-link').href = cfg.contact.github;
+    document.getElementById('drawer-x-link').href = cfg.contact.xUrl;
+    document.getElementById('about-x-note').textContent = a.xNote;
+    document.getElementById('about-footer').textContent = a.footer;
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang === 'en' ? 'en' : 'zh';
+    localStorage.setItem('site_lang', currentLang);
+    const dict = t();
+
+    document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-CN';
+    document.title = dict.pageTitle;
+
+    document.getElementById('lang-opt-zh').classList.toggle('active', currentLang === 'zh');
+    document.getElementById('lang-opt-en').classList.toggle('active', currentLang === 'en');
+
+    // Intro copy
+    document.getElementById('intro-kicker').textContent = dict.introKicker;
+    document.getElementById('intro-hero-ghost').textContent = dict.introHero;
+    document.getElementById('intro-hero-main').textContent = dict.introHero;
+    document.getElementById('intro-skip-tip').textContent = dict.skipTip;
+
+    // Home copy
+    const isLune = document.getElementById('view-home').classList.contains('lune-mode');
+    document.getElementById('mode-label').textContent = isLune ? dict.modeLune : dict.modePop;
+    document.getElementById('replay-intro-label').textContent = dict.replayIntro;
+
+    document.getElementById('persp-back').textContent = dict.heroLines.back;
+    document.getElementById('persp-mid').textContent = dict.heroLines.mid;
+    document.getElementById('persp-front-ghost').textContent = dict.heroLines.front;
+    document.getElementById('persp-front-main').textContent = dict.heroLines.front;
+
+    document.getElementById('md-track-line').textContent = dict.mdSubtitle;
+    document.getElementById('md-status-tag').textContent = mdPlayer.isPlaying() ? dict.mdPlaying : dict.mdStandby;
+
+    document.getElementById('nav-works-en').textContent = dict.nav.worksEn;
+    document.getElementById('nav-works-zh').textContent = dict.nav.worksZh;
+    document.getElementById('nav-cap-en').textContent = dict.nav.capEn;
+    document.getElementById('nav-cap-zh').textContent = dict.nav.capZh;
+    document.getElementById('nav-about-en').textContent = dict.nav.aboutEn;
+    document.getElementById('nav-about-zh').textContent = dict.nav.aboutZh;
+    document.getElementById('nav-contact-en').textContent = dict.nav.contactEn;
+    document.getElementById('nav-contact-zh').textContent = dict.nav.contactZh;
+
+    document.getElementById('fortune-en').innerHTML = dict.fortuneEn;
+    document.getElementById('fortune-zh').textContent = dict.fortuneZh;
+
+    // Subpage nav & labels
+    document.getElementById('tarot-back-btn').textContent = dict.subpage.back;
+    document.getElementById('tarot-next-btn').textContent = dict.subpage.toWorks;
+    document.getElementById('tarot-big-title').innerHTML = dict.subpage.capTitle;
+    document.getElementById('tarot-sub-bar').textContent = dict.subpage.capHint;
+
+    document.getElementById('depth-back-btn').textContent = dict.subpage.back;
+    document.getElementById('depth-next-btn').textContent = dict.subpage.toCap;
+    document.getElementById('wip-banner-text').textContent = dict.subpage.wipBanner;
+    document.getElementById('hero-flip-label').textContent = dict.subpage.flipBtn;
+    document.getElementById('depth-info-hint').textContent = dict.subpage.wipSubNote;
+
+    renderTarotSection(dict);
+    renderDepthQueue(dict);
+    renderProfileDrawer(dict);
   }
 
   // 2. Canvas FX & Mouse Parallax
@@ -128,7 +288,7 @@
   }
   requestAnimationFrame(tickParallax);
 
-  // 3. 3-Act Opening Animation Sequence
+  // 3. Home Stage & 3-Act Intro Sequence
   const viewHome = document.getElementById('view-home');
   viewHome.addEventListener('click', (e) => {
     if (e.target.closest('button, a, .cassette-widget')) return;
@@ -140,7 +300,6 @@
     homeEl: viewHome,
     stageFX
   });
-  introSeq.play();
 
   const replayBtn = document.getElementById('replay-intro-btn');
   if (replayBtn) {
@@ -152,7 +311,8 @@
   const modeLabel = document.getElementById('mode-label');
   function toggleHomeMode() {
     const isLune = viewHome.classList.toggle('lune-mode');
-    modeLabel.textContent = isLune ? 'LUNE // 月夜水面' : 'POP // 极简波普';
+    const dict = t();
+    modeLabel.textContent = isLune ? dict.modeLune : dict.modePop;
     stageFX.setMode(isLune ? 'lune' : 'pop');
     stageFX.spawnRipple(window.innerWidth * 0.38, window.innerHeight * 0.5, true);
   }
@@ -172,14 +332,20 @@
   const mdStatusEl = document.getElementById('md-status-tag');
 
   mdPlayer.subscribe((state) => {
+    const dict = t();
     cassetteEl.classList.toggle('playing', state.playing);
-    mdStatusEl.textContent = state.playing ? 'PLAYING' : 'STANDBY';
+    mdStatusEl.textContent = state.playing ? dict.mdPlaying : dict.mdStandby;
     mdTimerEl.textContent = state.formatted;
     mdProgressEl.style.width = `${state.progress}%`;
   });
   cassetteEl.addEventListener('click', () => mdPlayer.toggle());
 
-  // 6. Diagonal Wipe View Transitions
+  // 6. Global Bilingual Toggle (Default: 中文, Switchable: EN)
+  document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+    applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
+  });
+
+  // 7. Diagonal Wipe View Transitions
   const wipeCurtain = document.getElementById('wipe-curtain');
   let transitioning = false;
 
@@ -214,60 +380,8 @@
     btn.addEventListener('click', () => switchView(btn.dataset.goto));
   });
 
-  // 7. Z-Axis Depth Works Showcase
-  let activeDepthIdx = 0;
-  const projects = cfg.projects;
-  const queueStage = document.getElementById('depth-queue-stage');
+  // 8. Z-Axis Depth Works Controls
   const heroWrap = document.getElementById('depth-hero-card-wrap');
-  const zCardEls = projects.map((proj, idx) => {
-    const el = document.createElement('div');
-    el.className = 'z-card';
-    el.innerHTML = `
-      <div class="z-card-label">${proj.zhTitle}</div>
-      <div class="z-card-num">${proj.roman}</div>
-      <div>
-        <div class="z-card-cat">${proj.cat}</div>
-        <div class="z-card-name">${proj.title}</div>
-      </div>
-      <div style="font-size:12px; color:rgba(255,255,255,0.8);">${proj.sub}</div>
-    `;
-    el.addEventListener('click', () => selectProject(idx));
-    queueStage.appendChild(el);
-    return el;
-  });
-
-  function selectProject(idx) {
-    activeDepthIdx = (idx + projects.length) % projects.length;
-    const p = projects[activeDepthIdx];
-
-    document.getElementById('depth-numeral-bg').textContent = p.roman;
-    document.getElementById('hero-roman').textContent = p.roman;
-    document.getElementById('hero-proj-title').textContent = p.title;
-    document.getElementById('hero-proj-sub').textContent = p.sub;
-    document.getElementById('hero-proj-desc').textContent = p.desc;
-    document.getElementById('hero-back-title').textContent = p.title;
-    document.getElementById('hero-back-stack').textContent = p.stack;
-    document.getElementById('hero-back-detail').textContent = p.detail;
-    document.getElementById('depth-info-title').textContent = p.zhTitle;
-    document.getElementById('depth-info-pill').textContent = p.cat;
-    heroWrap.classList.remove('flipped');
-
-    const isMobile = window.innerWidth <= 900;
-    zCardEls.forEach((el, i) => {
-      const offset = (i - activeDepthIdx + projects.length) % projects.length;
-      const tx = isMobile ? offset * 24 : 65 - offset * 78;
-      const ty = isMobile ? offset * 14 : 22 - offset * 34;
-      const tz = -offset * 150;
-      const scale = 1 - offset * 0.14;
-      const blur = offset * 1.1;
-      el.style.zIndex = String(projects.length - offset);
-      el.style.opacity = offset === 0 ? '1' : String(Math.max(0.42, 0.92 - offset * 0.16));
-      el.style.filter = blur > 0 ? `blur(${blur}px)` : 'none';
-      el.style.transform = `translate3d(${tx}px, ${ty}px, ${tz}px) rotateY(-8deg) scale(${scale})`;
-      el.style.borderColor = offset === 0 ? '#D8FF00' : '#38E4FF';
-    });
-  }
-
   document.getElementById('hero-flip-btn').addEventListener('click', () => {
     heroWrap.classList.toggle('flipped');
   });
@@ -286,7 +400,7 @@
     if (e.key === 'ArrowLeft') selectProject(activeDepthIdx - 1);
   });
 
-  // Touch swipe on Depth Queue
+  const queueStage = document.getElementById('depth-queue-stage');
   let touchStartX = 0;
   queueStage.addEventListener('touchstart', (e) => {
     touchStartX = e.touches[0].clientX;
@@ -298,7 +412,7 @@
     }
   });
 
-  // 8. Profile Drawer & Contact Toast
+  // 9. Profile Drawer & Copy Contact Toast
   const profileDrawer = document.getElementById('profile-drawer');
   document.getElementById('open-profile-btn').addEventListener('click', () => profileDrawer.classList.add('open'));
   document.getElementById('close-profile-btn').addEventListener('click', () => profileDrawer.classList.remove('open'));
@@ -308,20 +422,22 @@
 
   const toastBar = document.getElementById('toast-bar');
   let toastTimer = null;
-  document.getElementById('copy-contact-btn').addEventListener('click', () => {
-    const email = cfg.contact.email;
-    toastBar.textContent = `COPIED: ${email}`;
+  function copyTextWithToast(value) {
+    toastBar.textContent = `COPIED: ${value}`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).catch(() => {});
+      navigator.clipboard.writeText(value).catch(() => {});
     }
     toastBar.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastBar.classList.remove('show'), 2400);
-  });
+  }
 
-  // Initialize Everything
-  renderOrbitalText();
-  renderHomeCopy();
-  renderTarotSection();
-  selectProject(0);
+  document.getElementById('copy-contact-btn').addEventListener('click', () => copyTextWithToast(cfg.contact.email));
+  document.getElementById('drawer-copy-email').addEventListener('click', () => copyTextWithToast(cfg.contact.email));
+  document.getElementById('drawer-copy-phone').addEventListener('click', () => copyTextWithToast(cfg.contact.phone));
+
+  // Initialize Language & Play Opening Animation
+  renderOrbitalAndBackdrop();
+  applyLanguage(currentLang);
+  introSeq.play();
 })();

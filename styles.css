@@ -95,6 +95,56 @@ html, body {
 }
 
 /* ============================================================
+   GLOBAL TOP-RIGHT BILINGUAL SWITCHER (中 / EN)
+============================================================ */
+.lang-toggle-btn {
+  position: fixed;
+  top: 28px;
+  right: 32px;
+  z-index: 260;
+  cursor: pointer;
+  background: var(--ink-black);
+  color: var(--stark-white);
+  border: 2px solid var(--ink-black);
+  padding: 8px 15px;
+  transform: skewX(-12deg);
+  box-shadow: 5px 5px 0 var(--acid-yellow);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.lang-toggle-btn:hover {
+  transform: skewX(-12deg) translate(-2px, -2px);
+  background: var(--p3-cobalt);
+}
+
+.lang-btn-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transform: skewX(12deg);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.lang-opt {
+  opacity: 0.5;
+  padding: 1px 4px;
+  transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.lang-opt.active {
+  opacity: 1;
+  background: var(--acid-yellow);
+  color: var(--ink-black);
+}
+
+.lang-sep {
+  opacity: 0.35;
+}
+
+/* ============================================================
    3-ACT KINETIC OPENING SEQUENCE (#intro-overlay)
 ============================================================ */
 .intro-overlay {
@@ -791,6 +841,14 @@ html, body {
   white-space: nowrap;
 }
 
+html[lang="en"] .persp-front-ghost,
+html[lang="en"] .persp-front-main {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(32px, 4.8vh, 50px);
+  letter-spacing: 0.05em;
+}
+
 /* Orchestrated Staggered P3R Home Stage Assembly (zero transform lag after intro!) */
 #view-home.is-entering .mega-letters,
 #view-home.is-entering .mega-letters-bottom,
@@ -977,7 +1035,7 @@ html, body {
 .cassette-widget {
   position: fixed;
   top: 28px;
-  right: 40px;
+  right: 152px;
   z-index: 40;
   display: flex;
   align-items: center;
@@ -1238,7 +1296,7 @@ html, body {
   position: absolute;
   top: 28px;
   left: 36px;
-  right: 40px;
+  right: 152px;
   z-index: 30;
   display: flex;
   align-items: center;
@@ -1283,8 +1341,8 @@ html, body {
 
 .tarot-card-slot {
   position: absolute;
-  width: 190px;
-  height: 280px;
+  width: 204px;
+  height: 298px;
   perspective: 900px;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1336,10 +1394,11 @@ html, body {
   background: var(--ink-black);
   color: var(--stark-white);
   transform: rotateY(180deg);
-  padding: 18px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  overflow-y: auto;
 }
 
 .card-numeral {
@@ -1386,10 +1445,10 @@ html, body {
 .card-ribbon-zh { font-size: 12px; font-weight: 900; display: block; }
 .card-ribbon-en { font-family: var(--font-mono); font-size: 9.5px; color: var(--acid-yellow); display: block; }
 
-.card-back-cat { font-family: var(--font-mono); font-size: 11px; color: var(--acid-yellow); letter-spacing: 0.12em; }
-.card-back-title { font-size: 19px; font-weight: 900; margin: 8px 0; line-height: 1.3; }
-.card-back-body { font-size: 13px; line-height: 1.6; color: rgba(255, 255, 255, 0.85); }
-.card-back-tip { font-family: var(--font-mono); font-size: 10.5px; color: var(--cyan-ice); border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 8px; }
+.card-back-cat { font-family: var(--font-mono); font-size: 10px; color: var(--acid-yellow); letter-spacing: 0.1em; }
+.card-back-title { font-size: 16.5px; font-weight: 900; margin: 5px 0; line-height: 1.25; }
+.card-back-body { font-size: 11.5px; line-height: 1.48; color: rgba(255, 255, 255, 0.88); }
+.card-back-tip { font-family: var(--font-mono); font-size: 10px; color: var(--cyan-ice); border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 6px; margin-top: 6px; }
 
 /* Right Blue Space: Red-Slash Perspective Menu */
 .tarot-right-stage {
@@ -1461,17 +1520,70 @@ html, body {
 
 .depth-wall-type {
   position: absolute;
-  left: 24%;
+  left: 14%;
   top: 50%;
   transform: translateY(-50%) rotateY(-22deg) rotateZ(-8deg);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 24vh;
+  font-size: 18vh;
   line-height: 0.85;
-  color: rgba(0, 148, 255, 0.16);
+  color: rgba(0, 148, 255, 0.14);
   white-space: nowrap;
   pointer-events: none;
   z-index: 1;
+}
+
+/* Bold Bilingual WIP Banner (正在搭建中 // UNDER CONSTRUCTION) */
+.wip-banner-strip {
+  position: absolute;
+  top: 86px;
+  left: 7%;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ink-black);
+  border: 2px solid var(--acid-yellow);
+  padding: 6px 18px 6px 10px;
+  transform: skewX(-12deg);
+  box-shadow: 6px 6px 0 var(--p3-cobalt);
+}
+
+.wip-hazard-tag {
+  background: var(--acid-yellow);
+  color: var(--ink-black);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 2px 8px;
+  transform: skewX(12deg);
+}
+
+.wip-banner-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: var(--stark-white);
+  transform: skewX(12deg);
+}
+
+.wip-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wip-card-pill {
+  background: var(--acid-yellow);
+  color: var(--ink-black);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  white-space: nowrap;
 }
 
 .depth-numeral-bg {
@@ -1540,7 +1652,7 @@ html, body {
 .depth-hero-back { background: var(--stark-white); color: var(--ink-black); transform: rotateY(180deg); border-color: var(--ink-black); }
 
 .hero-roman { font-family: var(--font-display); font-weight: 800; font-size: 28px; color: var(--acid-yellow); letter-spacing: 0.14em; }
-.hero-proj-title { font-family: var(--font-display); font-weight: 800; font-size: 52px; line-height: 0.92; color: var(--stark-white); margin-top: 10px; }
+.hero-proj-title { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 0.94; color: var(--stark-white); margin-top: 12px; }
 .hero-proj-sub { font-size: 16px; font-weight: 700; color: var(--cyan-ice); margin-top: 8px; }
 .hero-proj-desc { font-size: 14px; line-height: 1.65; color: rgba(255, 255, 255, 0.85); }
 
@@ -1591,7 +1703,7 @@ html, body {
 
 .z-card-label { position: absolute; top: -30px; left: 0; right: 0; text-align: center; font-size: 13.5px; font-weight: 900; color: var(--stark-white); letter-spacing: 0.08em; }
 .z-card-num { font-family: var(--font-display); font-weight: 800; font-size: 22px; color: var(--acid-yellow); }
-.z-card-name { font-family: var(--font-display); font-weight: 800; font-size: 36px; line-height: 0.94; }
+.z-card-name { font-family: var(--font-display); font-weight: 800; font-size: 27px; line-height: 0.98; }
 .z-card-cat { font-family: var(--font-mono); font-size: 11px; color: var(--cyan-ice); }
 
 /* ============================================================
@@ -1613,20 +1725,218 @@ html, body {
   right: 0;
   top: 0;
   bottom: 0;
-  width: 500px;
-  max-width: 92vw;
+  width: 600px;
+  max-width: 94vw;
   background: var(--stark-white);
   color: var(--ink-black);
   border-left: 12px solid var(--p3-cobalt);
-  padding: 44px 40px;
+  padding: 26px 32px 18px 32px;
   transform: translateX(100%);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow-y: auto;
+  gap: 12px;
 }
 .profile-drawer.open .profile-panel { transform: translateX(0); }
+
+.profile-scroll {
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.profile-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-right: 112px;
+}
+
+.profile-tag {
+  background: var(--ink-black);
+  color: var(--acid-yellow);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11.5px;
+  padding: 4px 12px;
+}
+
+.profile-name {
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.profile-alias {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--p3-cobalt);
+  margin-top: 6px;
+}
+
+.profile-meta-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.profile-meta-box {
+  background: #F2F6FC;
+  border-left: 4px solid var(--ink-black);
+  padding: 10px 12px;
+}
+
+.profile-meta-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--p3-cobalt);
+}
+
+.profile-meta-val {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+.profile-section {
+  margin-top: 12px;
+  border-top: 2px solid var(--ink-black);
+  padding-top: 10px;
+}
+
+.profile-sec-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--ink-black);
+  margin-bottom: 7px;
+}
+
+.profile-cap-list,
+.profile-proj-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-cap-item {
+  border: 1.5px solid #D5DFEE;
+  padding: 6px 9px;
+}
+
+.profile-cap-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.profile-cap-tools {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--p3-cobalt);
+}
+
+.profile-cap-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #2A3C5D;
+  margin-top: 3px;
+}
+
+.profile-proj-item {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #16233B;
+}
+
+.profile-proj-item strong {
+  color: var(--p3-cobalt);
+}
+
+.profile-intent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.intent-pill {
+  flex-shrink: 0;
+  background: var(--ink-black);
+  color: var(--cyan-ice);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+}
+
+.intent-val {
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.profile-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.profile-action-btn {
+  cursor: pointer;
+  background: var(--p3-cobalt);
+  color: var(--stark-white);
+  border: 2px solid var(--ink-black);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11.5px;
+  padding: 7px 12px;
+  box-shadow: 4px 4px 0 var(--ink-black);
+}
+
+.profile-action-btn:hover {
+  background: var(--ink-black);
+  color: var(--acid-yellow);
+}
+
+.profile-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-social-link {
+  background: var(--ink-black);
+  color: var(--stark-white);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  padding: 4px 10px;
+}
+
+.profile-x-note {
+  font-size: 11.5px;
+  color: #364B72;
+}
+
+.profile-footer {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #52698E;
+  border-top: 1px solid #D5DFEE;
+  padding-top: 10px;
+}
 
 .toast-bar {
   position: fixed;
@@ -1690,10 +2000,21 @@ html, body {
     white-space: nowrap;
   }
 
-  .cassette-widget {
+  .lang-toggle-btn {
     top: 14px;
     right: 14px;
-    padding: 5px 8px;
+    padding: 5px 10px;
+    box-shadow: 3px 3px 0 var(--acid-yellow);
+  }
+
+  .lang-btn-inner {
+    font-size: 11px;
+  }
+
+  .cassette-widget {
+    top: 54px;
+    right: 14px;
+    padding: 4px 8px;
     gap: 6px;
     box-shadow: 3px 3px 0 var(--ink-black);
   }
@@ -1775,6 +2096,30 @@ html, body {
   .fortune-zh-bar { font-size: 10px; padding: 2px 8px; }
 
   /* Mobile Daily Reading */
+  .subpage-nav-bar {
+    top: 56px;
+    left: 14px;
+    right: 14px;
+  }
+  .subpage-btn {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .wip-banner-strip {
+    top: 102px;
+    left: 14px;
+    right: 14px;
+    padding: 5px 10px;
+  }
+  .wip-banner-text {
+    font-size: 12px;
+  }
+  .profile-meta-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-top-row {
+    padding-right: 0;
+  }
   #view-tarot {
     overflow-y: auto;
   }

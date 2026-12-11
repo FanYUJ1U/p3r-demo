@@ -1,7 +1,8 @@
 /**
  * App Orchestration Module.
  * Wires bilingual SITE_CONFIG (default: zh, toggleable: en), StageFX Canvas,
- * MD Audio Synth, 3-Act Opening Sequence, 3D Parallax, and View Transitions.
+ * MD Audio Synth, 3-Act Opening Sequence, Dual-Layer Kinetic Cursor,
+ * Ornate Tarot Cards, Full-Screen 3D Floating Profile View, and Airtight Wipes.
  */
 (() => {
   const cfg = window.SITE_CONFIG;
@@ -14,14 +15,19 @@
     return cfg.i18n[currentLang];
   }
 
-  function getCardSvg(type) {
-    const svgs = {
-      star: `<svg class="card-art-svg" viewBox="0 0 160 190" fill="none"><rect x="8" y="8" width="144" height="174" stroke="#38E4FF" stroke-width="2"/><circle cx="80" cy="82" r="46" fill="#0055E8" stroke="#FFFFFF" stroke-width="2"/><polygon points="80,26 91,68 134,68 99,92 112,134 80,108 48,134 61,92 26,68 69,68" fill="#38E4FF" stroke="#05080F" stroke-width="2"/></svg>`,
-      magician: `<svg class="card-art-svg" viewBox="0 0 160 190" fill="none"><rect x="8" y="8" width="144" height="174" stroke="#D8FF00" stroke-width="2"/><rect x="44" y="34" width="72" height="114" fill="#D8FF00" stroke="#05080F" stroke-width="3"/><circle cx="80" cy="91" r="24" fill="#E61E32" stroke="#05080F" stroke-width="3"/><line x1="80" y1="22" x2="80" y2="162" stroke="#05080F" stroke-width="4"/></svg>`,
-      temperance: `<svg class="card-art-svg" viewBox="0 0 160 190" fill="none"><rect x="8" y="8" width="144" height="174" stroke="#FFFFFF" stroke-width="2"/><circle cx="80" cy="64" r="24" stroke="#D8FF00" stroke-width="4"/><circle cx="80" cy="95" r="24" stroke="#38E4FF" stroke-width="4"/><circle cx="80" cy="126" r="24" stroke="#D8FF00" stroke-width="4"/><polygon points="80,26 94,54 66,54" fill="#FFFFFF"/></svg>`,
-      chariot: `<svg class="card-art-svg" viewBox="0 0 160 190" fill="none"><rect x="8" y="8" width="144" height="174" stroke="#38E4FF" stroke-width="2"/><polygon points="24,145 80,35 136,145" fill="#D8FF00" stroke="#05080F" stroke-width="3"/><circle cx="80" cy="106" r="20" fill="#05080F"/><circle cx="80" cy="106" r="8" fill="#38E4FF"/></svg>`
-    };
-    return svgs[type] || svgs.star;
+  function getOrnateFrameSvg() {
+    return `
+      <svg class="card-ornate-frame" viewBox="0 0 242 368" fill="none" aria-hidden="true">
+        <rect x="8" y="8" width="226" height="352" stroke="#D8FF00" stroke-opacity="0.82" stroke-width="1.5"/>
+        <rect x="14" y="14" width="214" height="340" stroke="#38E4FF" stroke-opacity="0.72" stroke-width="1"/>
+        <path d="M14 38 L26 26 L38 14 M228 38 L216 26 L204 14 M14 330 L26 342 L38 354 M228 330 L216 342 L204 354" stroke="#D8FF00" stroke-width="1.5"/>
+        <polygon points="24,24 29,29 24,34 19,29" fill="#D8FF00"/>
+        <polygon points="218,24 223,29 218,34 213,29" fill="#D8FF00"/>
+        <polygon points="24,334 29,339 24,344 19,339" fill="#D8FF00"/>
+        <polygon points="218,334 223,339 218,344 213,339" fill="#D8FF00"/>
+        <line x1="20" y1="306" x2="222" y2="306" stroke="#38E4FF" stroke-opacity="0.52" stroke-width="1"/>
+      </svg>
+    `;
   }
 
   function renderOrbitalAndBackdrop() {
@@ -45,8 +51,10 @@
       slot.innerHTML = `
         <div class="card-flipper">
           <div class="card-face card-face-front">
+            <img class="card-artwork-bg" src="${card.img}" alt="${card.backTitle}" />
+            ${getOrnateFrameSvg()}
+            <div class="card-foil-sheen"></div>
             <div class="card-numeral">${card.numeral}</div>
-            ${getCardSvg(card.art)}
             <div class="card-footer-title">${card.footer}</div>
           </div>
           <div class="card-face card-face-back">
@@ -146,15 +154,30 @@
     });
   }
 
-  function renderProfileDrawer(dict) {
+  function renderProfileView(dict) {
     const a = dict.about;
     document.getElementById('about-tag').textContent = a.tag;
-    document.getElementById('about-name').innerHTML = `${a.nameZh} <span style="font-family:var(--font-display);font-style:italic;color:var(--p3-cobalt);">${a.nameEn}</span>`;
+    document.getElementById('about-name').innerHTML = `${a.nameZh} <span class="pfloat-name-en">${a.nameEn}</span>`;
     document.getElementById('about-alias').textContent = a.alias;
+    document.getElementById('about-subtitle').textContent = a.pageSubtitle;
+
     document.getElementById('about-edu-label').textContent = a.eduLabel;
     document.getElementById('about-edu-value').textContent = a.eduValue;
     document.getElementById('about-avail-label').textContent = a.availLabel;
     document.getElementById('about-avail-value').textContent = a.availValue;
+
+    document.getElementById('about-intent-title').textContent = a.intentSectionTitle;
+    document.getElementById('about-roles-label').textContent = a.intentRolesLabel;
+    document.getElementById('about-roles-val').textContent = a.intentRoles;
+    document.getElementById('about-city-label').textContent = a.intentCityLabel;
+    document.getElementById('about-city-val').textContent = a.intentCity;
+
+    document.getElementById('about-contact-title').textContent = a.contactSectionTitle;
+    document.getElementById('drawer-copy-email').textContent = a.copyEmailBtn;
+    document.getElementById('drawer-copy-phone').textContent = a.copyPhoneBtn;
+    document.getElementById('drawer-github-link').href = cfg.contact.github;
+    document.getElementById('drawer-x-link').href = cfg.contact.xUrl;
+    document.getElementById('about-x-note').textContent = a.xNote;
 
     document.getElementById('about-cap-title').textContent = a.capSectionTitle;
     const capList = document.getElementById('about-cap-list');
@@ -182,19 +205,7 @@
       projList.appendChild(div);
     });
 
-    document.getElementById('about-intent-title').textContent = a.intentSectionTitle;
-    document.getElementById('about-roles-label').textContent = a.intentRolesLabel;
-    document.getElementById('about-roles-val').textContent = a.intentRoles;
-    document.getElementById('about-city-label').textContent = a.intentCityLabel;
-    document.getElementById('about-city-val').textContent = a.intentCity;
-
-    document.getElementById('about-contact-title').textContent = a.contactSectionTitle;
-    document.getElementById('drawer-copy-email').textContent = a.copyEmailBtn;
-    document.getElementById('drawer-copy-phone').textContent = a.copyPhoneBtn;
-    document.getElementById('drawer-github-link').href = cfg.contact.github;
-    document.getElementById('drawer-x-link').href = cfg.contact.xUrl;
-    document.getElementById('about-x-note').textContent = a.xNote;
-    document.getElementById('about-footer').textContent = a.footer;
+    document.getElementById('profile-goto-works').textContent = a.wipLinkBtn;
   }
 
   function applyLanguage(lang) {
@@ -227,53 +238,77 @@
     document.getElementById('md-track-line').textContent = dict.mdSubtitle;
     document.getElementById('md-status-tag').textContent = mdPlayer.isPlaying() ? dict.mdPlaying : dict.mdStandby;
 
-    document.getElementById('nav-works-en').textContent = dict.nav.worksEn;
-    document.getElementById('nav-works-zh').textContent = dict.nav.worksZh;
-    document.getElementById('nav-cap-en').textContent = dict.nav.capEn;
-    document.getElementById('nav-cap-zh').textContent = dict.nav.capZh;
-    document.getElementById('nav-about-en').textContent = dict.nav.aboutEn;
-    document.getElementById('nav-about-zh').textContent = dict.nav.aboutZh;
-    document.getElementById('nav-contact-en').textContent = dict.nav.contactEn;
-    document.getElementById('nav-contact-zh').textContent = dict.nav.contactZh;
+    // 3D perspective home nav
+    document.getElementById('nav-works-en').textContent = dict.nav.worksWord;
+    document.getElementById('nav-works-zh').textContent = dict.nav.worksSub;
+    document.getElementById('nav-cap-en').textContent = dict.nav.capWord;
+    document.getElementById('nav-cap-zh').textContent = dict.nav.capSub;
+    document.getElementById('nav-about-en').textContent = dict.nav.aboutWord;
+    document.getElementById('nav-about-zh').textContent = dict.nav.aboutSub;
+    document.getElementById('nav-contact-en').textContent = dict.nav.contactWord;
+    document.getElementById('nav-contact-zh').textContent = dict.nav.contactSub;
 
     document.getElementById('fortune-en').innerHTML = dict.fortuneEn;
     document.getElementById('fortune-zh').textContent = dict.fortuneZh;
 
-    // Subpage nav & labels
+    // Subpage navs & labels (View 2, View 3, View 4)
     document.getElementById('tarot-back-btn').textContent = dict.subpage.back;
+    document.getElementById('tarot-profile-btn').textContent = dict.subpage.toProfile;
     document.getElementById('tarot-next-btn').textContent = dict.subpage.toWorks;
     document.getElementById('tarot-big-title').innerHTML = dict.subpage.capTitle;
     document.getElementById('tarot-sub-bar').textContent = dict.subpage.capHint;
 
     document.getElementById('depth-back-btn').textContent = dict.subpage.back;
+    document.getElementById('depth-profile-btn').textContent = dict.subpage.toProfile;
     document.getElementById('depth-next-btn').textContent = dict.subpage.toCap;
     document.getElementById('wip-banner-text').textContent = dict.subpage.wipBanner;
     document.getElementById('hero-flip-label').textContent = dict.subpage.flipBtn;
     document.getElementById('depth-info-hint').textContent = dict.subpage.wipSubNote;
 
+    document.getElementById('profile-back-btn').textContent = dict.subpage.back;
+    document.getElementById('profile-skills-btn').textContent = dict.subpage.toCap;
+    document.getElementById('profile-works-btn').textContent = dict.subpage.toWorks;
+
     renderTarotSection(dict);
     renderDepthQueue(dict);
-    renderProfileDrawer(dict);
+    renderProfileView(dict);
   }
 
-  // 2. Canvas FX & Mouse Parallax
+  // 2. Canvas FX, Dual-Layer Kinetic Cursor & Mouse Parallax
   const stageFX = window.createStageFX(document.getElementById('stage-canvas'));
-  const cursorEl = document.getElementById('kinetic-cursor');
+  const cursorRing = document.getElementById('cursor-ring');
+  const cursorCore = document.getElementById('cursor-core');
   let targetX = 0, targetY = 0;
   let curX = 0, curY = 0;
+  let mx = window.innerWidth * 0.5, my = window.innerHeight * 0.5;
+  let rx = mx, ry = my;
 
   window.addEventListener('mousemove', (e) => {
     targetX = (e.clientX / window.innerWidth - 0.5) * 2;
     targetY = (e.clientY / window.innerHeight - 0.5) * 2;
-    if (cursorEl) {
-      cursorEl.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+    mx = e.clientX;
+    my = e.clientY;
+    if (cursorCore) {
+      cursorCore.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      cursorCore.style.opacity = '1';
+    }
+    if (cursorRing) {
+      cursorRing.style.opacity = '1';
     }
   });
 
+  window.addEventListener('mousedown', () => {
+    if (cursorRing) cursorRing.classList.add('pressed');
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (cursorRing) cursorRing.classList.remove('pressed');
+  });
+
   document.addEventListener('mouseover', (e) => {
-    if (!cursorEl) return;
-    const hit = e.target.closest('button, a, .tarot-card-slot, .z-card, .cassette-widget');
-    cursorEl.classList.toggle('hovering', !!hit);
+    const hit = e.target.closest('button, a, .tarot-card-slot, .z-card, .cassette-widget, .pfloat-card');
+    if (cursorRing) cursorRing.classList.toggle('hovering', !!hit);
+    if (cursorCore) cursorCore.classList.toggle('hovering', !!hit);
   });
 
   function tickParallax() {
@@ -284,6 +319,12 @@
     root.style.setProperty('--px', (curX * 28).toFixed(2) + 'px');
     root.style.setProperty('--py', (curY * 20).toFixed(2) + 'px');
     stageFX.setPointer(curX, curY);
+
+    rx += (mx - rx) * 0.24;
+    ry += (my - ry) * 0.24;
+    if (cursorRing) {
+      cursorRing.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+    }
     requestAnimationFrame(tickParallax);
   }
   requestAnimationFrame(tickParallax);
@@ -345,7 +386,7 @@
     applyLanguage(currentLang === 'zh' ? 'en' : 'zh');
   });
 
-  // 7. Diagonal Wipe View Transitions
+  // 7. Airtight Diagonal Wipe View Transitions (Zero right-edge leak)
   const wipeCurtain = document.getElementById('wipe-curtain');
   let transitioning = false;
 
@@ -359,13 +400,18 @@
     wipeCurtain.classList.remove('exit');
     wipeCurtain.classList.add('active');
 
+    // Wait past 380ms cover animation so viewport is 100% sealed before swapping DOM views
     setTimeout(() => {
       current.classList.remove('active');
       next.classList.add('active');
       stageFX.setCausticsVisible(targetId === 'view-home');
+    }, 400);
+
+    // Hold briefly at 100% cover, then reveal next view cleanly
+    setTimeout(() => {
       wipeCurtain.classList.remove('active');
       wipeCurtain.classList.add('exit');
-    }, 320);
+    }, 470);
 
     setTimeout(() => {
       wipeCurtain.style.transition = 'none';
@@ -373,7 +419,7 @@
       void wipeCurtain.offsetWidth;
       wipeCurtain.style.transition = '';
       transitioning = false;
-    }, 880);
+    }, 920);
   }
 
   document.querySelectorAll('[data-goto]').forEach((btn) => {
@@ -412,14 +458,7 @@
     }
   });
 
-  // 9. Profile Drawer & Copy Contact Toast
-  const profileDrawer = document.getElementById('profile-drawer');
-  document.getElementById('open-profile-btn').addEventListener('click', () => profileDrawer.classList.add('open'));
-  document.getElementById('close-profile-btn').addEventListener('click', () => profileDrawer.classList.remove('open'));
-  profileDrawer.addEventListener('click', (e) => {
-    if (e.target === profileDrawer) profileDrawer.classList.remove('open');
-  });
-
+  // 9. Copy Contact Toast
   const toastBar = document.getElementById('toast-bar');
   let toastTimer = null;
   function copyTextWithToast(value) {

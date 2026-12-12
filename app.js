@@ -39,6 +39,20 @@
     document.getElementById('blue-disc-type').innerHTML = `${cfg.brand.backdropWords.blueTop}<br />${cfg.brand.backdropWords.blueBottom}`;
   }
 
+  function getOrnateBackFrameSvg() {
+    return `
+      <svg class="card-back-frame" viewBox="0 0 242 368" fill="none" aria-hidden="true">
+        <rect x="8" y="8" width="226" height="352" stroke="#D8FF00" stroke-opacity="0.34" stroke-width="1"/>
+        <rect x="14" y="14" width="214" height="340" stroke="#38E4FF" stroke-opacity="0.28" stroke-width="1"/>
+        <path d="M14 34 L24 24 L34 14 M228 34 L218 24 L208 14 M14 334 L24 344 L34 354 M228 334 L218 344 L208 354" stroke="#D8FF00" stroke-opacity="0.7" stroke-width="1.4"/>
+        <polygon points="22,22 26,26 22,30 18,26" fill="#38E4FF" fill-opacity="0.75"/>
+        <polygon points="220,22 224,26 220,30 216,26" fill="#38E4FF" fill-opacity="0.75"/>
+        <polygon points="22,338 26,342 22,346 18,342" fill="#38E4FF" fill-opacity="0.75"/>
+        <polygon points="220,338 224,342 220,346 216,342" fill="#38E4FF" fill-opacity="0.75"/>
+      </svg>
+    `;
+  }
+
   function renderTarotSection(dict) {
     const cardsContainer = document.getElementById('floating-cards-stage');
     const menuContainer = document.getElementById('perspective-menu-list');
@@ -46,6 +60,7 @@
     menuContainer.innerHTML = '';
 
     dict.tarotCards.forEach((card, i) => {
+      const romanNum = (card.numeral || '').split(' ')[0];
       const slot = document.createElement('div');
       slot.className = `tarot-card-slot slot-${i}${i === 0 ? ' highlighted' : ''}`;
       slot.dataset.card = String(i);
@@ -59,8 +74,10 @@
             <div class="card-footer-title">${card.footer}</div>
           </div>
           <div class="card-face card-face-back">
+            ${getOrnateBackFrameSvg()}
+            <div class="card-back-watermark" aria-hidden="true">${romanNum}</div>
             <span class="card-back-cat">${card.backCat}</span>
-            <div>
+            <div class="card-back-content">
               <h3 class="card-back-title">${card.backTitle}</h3>
               <p class="card-back-body">${card.backBody}</p>
             </div>
@@ -440,6 +457,8 @@
   const mdTrackLine = document.getElementById('md-track-line');
   const mdLoadBtn = document.getElementById('md-load-btn');
   const mdFileInput = document.getElementById('md-file-input');
+  const mdMuteBtn = document.getElementById('md-mute-btn');
+  const mdVolumeSlider = document.getElementById('md-volume-slider');
 
   mdPlayer.subscribe((state) => {
     const dict = t();
@@ -451,8 +470,27 @@
     if (mdTrackLine) {
       mdTrackLine.textContent = state.customTrackTitle || dict.mdSubtitle;
     }
+    if (mdMuteBtn) {
+      mdMuteBtn.classList.toggle('muted', !!state.muted);
+      mdMuteBtn.textContent = state.muted ? '×' : '♪';
+    }
+    if (mdVolumeSlider && typeof state.volume === 'number') {
+      mdVolumeSlider.value = String(state.volume);
+    }
   });
   cassetteEl.addEventListener('click', () => mdPlayer.toggle());
+  if (mdMuteBtn) {
+    mdMuteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mdPlayer.toggleMute();
+    });
+  }
+  if (mdVolumeSlider) {
+    mdVolumeSlider.addEventListener('click', (e) => e.stopPropagation());
+    mdVolumeSlider.addEventListener('input', (e) => {
+      mdPlayer.setVolume(parseFloat(e.target.value));
+    });
+  }
   if (mdLoadBtn && mdFileInput) {
     mdLoadBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -550,12 +588,12 @@
     if (e.key === 'ArrowLeft') selectProject(activeDepthIdx - 1);
   });
 
-  const queueStage = document.getElementById('depth-queue-stage');
   let touchStartX = 0;
-  queueStage.addEventListener('touchstart', (e) => {
+  viewDepth.addEventListener('touchstart', (e) => {
     touchStartX = e.touches[0].clientX;
   }, { passive: true });
-  queueStage.addEventListener('touchend', (e) => {
+  viewDepth.addEventListener('touchend', (e) => {
+    if (!viewDepth.classList.contains('active')) return;
     const dx = e.changedTouches[0].clientX - touchStartX;
     if (Math.abs(dx) > 36) {
       selectProject(activeDepthIdx + (dx < 0 ? 1 : -1));

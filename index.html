@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
   <title>李昊哲 FANYUJIU // FORM IN MOTION — 视觉与 AI 设计档案</title>
+  <meta name="description" content="李昊哲 (LIHAOZHE / FANYUJIU) 视觉设计与 AIGC 工作流个人档案 — 品牌视觉架构、商业视频可控工作流、AI 原型工程化与互动空间设计。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fanyuj1u.github.io/p3r-demo/" />
+  <meta property="og:title" content="李昊哲 FANYUJIU // FORM IN MOTION — 视觉与 AI 设计档案" />
+  <meta property="og:description" content="Brand & E-Commerce Visuals · AIGC Video Workflow · Creative Engineering · Interactive Moonlit Stage" />
+  <meta property="og:image" content="https://fanyuj1u.github.io/p3r-demo/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="李昊哲 FANYUJIU // FORM IN MOTION" />
+  <meta name="twitter:description" content="Brand Visuals · AIGC Controlled Workflow · Creative Engineering" />
+  <meta name="twitter:image" content="https://fanyuj1u.github.io/p3r-demo/assets/og-cover.png" />
   <link
     rel="icon"
     type="image/svg+xml"
@@ -16,7 +28,7 @@
     href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700;900&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <div class="app-shell">
@@ -201,8 +213,14 @@
           </div>
           <input id="md-file-input" type="file" accept="audio/*" hidden />
           <div id="md-track-line" class="md-track-line">Color Your Night (Piano) · Chewie Melodies</div>
-          <div class="md-progress-track">
-            <div id="md-progress-fill" class="md-progress-fill"></div>
+          <div class="md-bottom-row">
+            <div class="md-progress-track">
+              <div id="md-progress-fill" class="md-progress-fill"></div>
+            </div>
+            <div class="md-volume-wrap">
+              <button id="md-mute-btn" class="md-mute-btn" type="button" aria-label="静音 / Mute">♪</button>
+              <input id="md-volume-slider" class="md-volume-slider" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="音量 / Volume" />
+            </div>
           </div>
         </div>
       </div>
@@ -491,10 +509,10 @@
     <div id="toast-bar" class="toast-bar"></div>
   </div>
 
-  <script src="site-config.js?v=7"></script>
-  <script src="canvas-fx.js?v=7"></script>
-  <script src="audio-md.js?v=7"></script>
-  <script src="intro.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="site-config.js?v=8"></script>
+  <script src="canvas-fx.js?v=8"></script>
+  <script src="audio-md.js?v=8"></script>
+  <script src="intro.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

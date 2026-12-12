@@ -1361,11 +1361,58 @@ html[lang="en"] .persp-front-main {
   white-space: nowrap;
 }
 
+.md-bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .md-progress-track {
-  width: 100%;
+  flex: 1;
   height: 4px;
   background: #D2DCEB;
   overflow: hidden;
+}
+
+.md-volume-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.md-mute-btn {
+  border: 1px solid rgba(5, 8, 15, 0.25);
+  background: transparent;
+  color: var(--ink-black);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  width: 18px;
+  height: 16px;
+  line-height: 1;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.md-mute-btn:hover {
+  background: var(--ink-black);
+  color: var(--acid-yellow);
+}
+
+.md-mute-btn.muted {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.md-volume-slider {
+  width: 48px;
+  height: 3px;
+  accent-color: var(--p3-cobalt);
+  margin: 0;
 }
 
 .md-progress-fill {
@@ -1814,14 +1861,37 @@ html[lang="en"] .persp-front-main {
 }
 
 .card-face-back {
-  background: var(--ink-black);
+  background: radial-gradient(circle at 80% 18%, rgba(0, 102, 255, 0.24), transparent 60%), linear-gradient(160deg, #09132B 0%, #05080F 100%);
   color: var(--stark-white);
   transform: rotateY(180deg);
-  padding: 18px;
+  padding: 22px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow-y: auto;
+  overflow: hidden;
+}
+
+.card-back-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.72;
+}
+
+.card-back-watermark {
+  position: absolute;
+  right: 12px;
+  bottom: 26px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 96px;
+  line-height: 0.85;
+  color: rgba(56, 228, 255, 0.08);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .card-numeral {
@@ -1875,10 +1945,11 @@ html[lang="en"] .persp-front-main {
 .card-ribbon-zh { font-size: 12px; font-weight: 900; display: block; }
 .card-ribbon-en { font-family: var(--font-mono); font-size: 9.5px; color: var(--acid-yellow); display: block; }
 
-.card-back-cat { font-family: var(--font-mono); font-size: 10px; color: var(--acid-yellow); letter-spacing: 0.1em; }
+.card-back-cat { position: relative; z-index: 2; font-family: var(--font-mono); font-size: 10px; color: var(--acid-yellow); letter-spacing: 0.1em; }
+.card-back-content { position: relative; z-index: 2; }
 .card-back-title { font-size: 16.5px; font-weight: 900; margin: 5px 0; line-height: 1.25; }
 .card-back-body { font-size: 11.5px; line-height: 1.48; color: rgba(255, 255, 255, 0.88); }
-.card-back-tip { font-family: var(--font-mono); font-size: 10px; color: var(--cyan-ice); border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 6px; margin-top: 6px; }
+.card-back-tip { position: relative; z-index: 2; font-family: var(--font-mono); font-size: 10px; color: var(--cyan-ice); border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 6px; margin-top: 6px; }
 
 /* Right Blue Space: Red-Slash Perspective Menu */
 .tarot-right-stage {
@@ -2585,7 +2656,8 @@ html[lang="en"] .persp-front-main {
   .md-track-line {
     display: none;
   }
-  .md-load-btn {
+  .md-load-btn,
+  .md-volume-wrap {
     display: none;
   }
   .lunar-telemetry {
@@ -2661,7 +2733,7 @@ html[lang="en"] .persp-front-main {
   }
   .profile-3d-stage {
     height: auto;
-    padding: 108px 16px 40px 16px;
+    padding: 96px 16px 36px 16px;
     grid-template-columns: 1fr;
     gap: 16px;
   }
@@ -2685,20 +2757,29 @@ html[lang="en"] .persp-front-main {
 
   /* Mobile Daily Reading */
   .subpage-nav-bar {
-    top: 14px;
+    top: 12px;
     left: 14px;
     right: 14px;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .subpage-left-actions,
+  .subpage-right-actions {
+    gap: 6px;
   }
   .subpage-btn {
-    font-size: 12px;
-    padding: 6px 10px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    padding: 5px 8px;
+    white-space: nowrap;
   }
   .subpage-lang-btn {
-    padding: 6px 10px;
+    padding: 5px 8px;
     box-shadow: 3px 3px 0 var(--acid-yellow);
+    white-space: nowrap;
   }
   .wip-banner-strip {
-    top: 102px;
+    top: 86px;
     left: 14px;
     right: 14px;
     padding: 5px 10px;
@@ -2724,19 +2805,25 @@ html[lang="en"] .persp-front-main {
     top: auto;
     width: 100%;
     height: auto;
-    padding: 86px 18px 20px 18px;
+    padding: 96px 14px 18px 14px;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    gap: 12px;
   }
   .tarot-card-slot {
     position: relative;
     left: auto !important;
     top: auto !important;
     width: 100%;
-    height: 230px;
+    height: 258px;
     transform: none !important;
   }
+  .card-face-back {
+    padding: 13px 12px;
+  }
+  .card-back-title { font-size: 14.5px; }
+  .card-back-body { font-size: 10.5px; line-height: 1.44; }
+  .card-back-watermark { font-size: 64px; }
   .card-art-svg { height: 120px; }
   .card-ribbon-tag { right: 6px; bottom: 32px; }
   .tarot-right-stage {
@@ -2764,8 +2851,8 @@ html[lang="en"] .persp-front-main {
   }
   .depth-layout {
     flex-direction: column;
-    padding: 84px 20px 40px 20px;
-    gap: 28px;
+    padding: 126px 18px 36px 18px;
+    gap: 22px;
     height: auto;
   }
   .depth-hero-card-wrap {

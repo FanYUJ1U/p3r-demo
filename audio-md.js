@@ -10,9 +10,12 @@ window.createMDPlayer = function createMDPlayer(options = {}) {
   let playing = false;
   let audioCtx = null;
   let masterGain = null;
+  let audioGainNode = null;
   let delayNode = null;
   let analyser = null;
   let freqData = null;
+  let volume = 0.75;
+  let muted = false;
 
   let customAudio = null;
   let mediaSourceNode = null;
@@ -69,13 +72,25 @@ window.createMDPlayer = function createMDPlayer(options = {}) {
     listeners.forEach((fn) => fn(state));
   }
 
+  function applyGain() {
+    const eff = muted ? 0 : volume;
+    if (masterGain && audioCtx) {
+      masterGain.gain.setTargetAtTime(0.18 * eff, audioCtx.currentTime, 0.03);
+    }
+    if (audioGainNode && audioCtx) {
+      audioGainNode.gain.setTargetAtTime(0.95 * eff, audioCtx.currentTime, 0.03);
+    } else if (customAudio) {
+      customAudio.volume = eff;
+    }
+  }
+
   function ensureAudio() {
     const AudioCtor = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtor) return false;
     if (!audioCtx) {
       audioCtx = new AudioCtor();
       masterGain = audioCtx.createGain();
-      masterGain.gain.value = 0.14;
+      masterGain.gain.value = 0.18 * (muted ? 0 : volume);
 
       const warmFilter = audioCtx.createBiquadFilter();
       warmFilter.type = 'lowpass';
@@ -127,13 +142,13 @@ window.createMDPlayer = function createMDPlayer(options = {}) {
     if (ensureAudio() && !mediaSourceNode) {
       try {
         mediaSourceNode = audioCtx.createMediaElementSource(customAudio);
-        const audioGain = audioCtx.createGain();
-        audioGain.gain.value = 0.85;
+        audioGainNode = audioCtx.createGain();
+        audioGainNode.gain.value = 0.95 * (muted ? 0 : volume);
         mediaSourceNode.connect(analyser);
-        analyser.connect(audioGain);
-        audioGain.connect(audioCtx.destination);
+        analyser.connect(audioGainNode);
+        audioGainNode.connect(audioCtx.destination);
       } catch (_) {
-        // Fallback if MediaElementSource cannot attach
+        customAudio.volume = muted ? 0 : volume;
       }
     }
   }
@@ -274,8 +289,26 @@ window.createMDPlayer = function createMDPlayer(options = {}) {
       remaining,
       formatted: `REC ${formatTime(remaining)}`,
       progress,
-      customTrackTitle
+      customTrackTitle,
+      volume,
+      muted
     };
+  }
+
+  function setVolume(v) {
+    const num = Number(v);
+    if (!Number.isFinite(num)) return;
+    volume = Math.max(0, Math.min(1, num));
+    if (volume > 0) muted = false;
+    applyGain();
+    notify();
+  }
+
+  function toggleMute() {
+    muted = !muted;
+    applyGain();
+    notify();
+    return muted;
   }
 
   function getEnergy() {
@@ -347,6 +380,8 @@ window.createMDPlayer = function createMDPlayer(options = {}) {
     getEnergy,
     loadLocalFile,
     playWaterChime,
-    playHoverNote
+    playHoverNote,
+    setVolume,
+    toggleMute
   };
 };
